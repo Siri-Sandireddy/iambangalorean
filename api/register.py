@@ -141,6 +141,11 @@ def save_registration_to_neon(data: dict) -> None:
         raise ValueError("Invalid hospital or location selection.")
 
     age = int(age_raw) if age_raw not in (None, "") else None
+    referred_by_value = (
+        f"{referral} ({other_referral})"
+        if referral == "Other" and other_referral
+        else referral
+    )
 
     conn = psycopg2.connect(db_url)
     try:
@@ -149,9 +154,9 @@ def save_registration_to_neon(data: dict) -> None:
                 cur.execute(
                     """
                     INSERT INTO registrations (
-                        name, age, phone, email, test_type, hospital, location, referral, other_referral
+                        name, age, phone, email, test, hospital, location, referred_by
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         name,
@@ -161,8 +166,7 @@ def save_registration_to_neon(data: dict) -> None:
                         test_type,
                         hospital,
                         location,
-                        referral,
-                        other_referral or None,
+                        referred_by_value or None,
                     ),
                 )
     finally:
