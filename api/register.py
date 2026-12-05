@@ -1,220 +1,201 @@
+from http.server import BaseHTTPRequestHandler
 import json
 import os
-import re
-import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler
+
 import psycopg2
 
-try:
-    from dotenv import load_dotenv
-    load_dotenv(".env.local")
-    load_dotenv(".env")
-except ImportError:
-    pass
-
-HOSPITAL_LOCATIONS = {
-    "Tenet Diagnostics": ["Jayanagar", "Sadashivya"],
-    "Narayana Hospital": ["Banashakari"],
-    "Canva Diagnostics": ["Rajajinagar", "Nagarbhavi", "Kormangala"],
-}
 
 ALLOWED_TESTS = {"CAC", "CCTA"}
-ALLOWED_REFERRALS = {
-    "Social Media",
-    "WhatsApp",
-    "Friends & Family",
-    "Hospital Poster / Pamphlet",
+ALLOWED_HOSPITALS_BY_TEST = {
+    "CAC": {
+        "Tenet Diagnostics": {"Jayanagar", "Sadashivya"},
+        "Narayana Hospital": {"Banashakari"},
+        "Canva Diagnostics": {"Rajajinagar", "Nagarbhavi", "Kormangala"},
+    },
+    "CCTA": {
+        "Tenet Diagnostics": {"Jayanagar", "Sadashivya"},
+        "Narayana Hospital": {"Banashakari"},
+        "Canva Diagnostics": {"Rajajinagar", "Nagarbhavi", "Kormangala"},
+    },
 }
 
 
-def send_confirmation_email(name, age, phone, email, test, hospital, location):
-    api_key = os.environ.get("RESEND_API_KEY")
-    from_email = os.environ.get(
-        "RESEND_FROM_EMAIL", "Hrdaya Siddhi <noreply@iambangalorean.com>"
-    )
-    if not api_key:
-        print("RESEND_API_KEY is not configured; skipping email.")
-        return False
-
-    html_body = f"""
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden;">
-      <div style="background-color: #1e3a8a; color: #ffffff; padding: 20px 24px;">
-        <h2 style="margin: 0; font-size: 20px;">Hrdaya Siddhi – Registration Confirmed</h2>
-        <p style="margin: 4px 0 0; font-size: 13px; color: #cbd5e1;">Lions International District 317F &bull; I Am Bangalorean</p>
-      </div>
-      <div style="padding: 24px;">
-        <p>Dear <strong>{name}</strong>,</p>
-        <p>Thank you for registering for the <strong>Hrdaya Siddhi</strong> early cardiac screening awareness programme. Here are your submitted details:</p>
-        <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
-          <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Name</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">{name}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Age</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">{age}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Phone</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">{phone}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Test Selected</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">{test}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Hospital / Centre</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">{hospital}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Location</td><td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">{location}</td></tr>
-        </table>
-        <p style="font-size: 13px; color: #475569; line-height: 1.5;">
-          <strong>Note:</strong> Hrdaya Siddhi is an independent heart-health awareness initiative. Please consult a qualified physician before undergoing any screening or diagnostic procedure.
-        </p>
-      </div>
-    </div>
-    """
-
-    payload = json.dumps(
-        {
-            "from": from_email,
-            "to": [email],
-            "subject": f"Hrdaya Siddhi Registration Confirmed – {test} ({hospital})",
-            "html": html_body,
-        }
-    ).encode("utf-8")
-
+def _post_resend(api_key: str, payload: dict) -> None:
     req = urllib.request.Request(
         "https://api.resend.com/emails",
-        data=payload,
+        data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "iambangalorean-portal/1.0",
+            "User-Agent": "iambangalorean-register/1.0",
         },
         method="POST",
     )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        resp.read()
 
+
+def send_registration_emails(data: dict) -> None:
+    api_key = os.environ.get("RESEND_API_KEY", "").strip()
+    from_email = os.environ.get(
+        "RESEND_FROM_EMAIL", "Hrdaya Siddhi <noreply@iambangalorean.com>"
+    ).strip()
+    admin_email = "lnrameshbs@gmail.com"
+
+    if not api_key:
+        print("RESEND_API_KEY missing; skipping emails.")
+        return
+
+    name = str(data.get("name", "")).strip()
+    age = str(data.get("age", "")).strip()
+    phone = str(data.get("phone", "")).strip()
+    user_email = str(data.get("email", "")).strip()
+    test_type = str(data.get("test", "")).strip()
+    hospital = str(data.get("hospital", "")).strip()
+    location = str(data.get("location", "")).strip()
+    referral = str(data.get("referral", "")).strip()
+    other_referral = str(
+        data.get("otherReferral", "") or data.get("other_referral", "")
+    ).strip()
+    referral_display = (
+        f"{referral} ({other_referral})"
+        if referral == "Other" and other_referral
+        else referral
+    )
+
+    if user_email:
+        user_html = f"""
+        <h2>Hrdaya Siddhi Registration Confirmed</h2>
+        <p>Dear {name},</p>
+        <p>Thank you for registering for the Hrdaya Siddhi cardiac screening camp.</p>
+        <ul>
+          <li><strong>Test:</strong> {test_type}</li>
+          <li><strong>Hospital:</strong> {hospital}</li>
+          <li><strong>Location:</strong> {location}</li>
+        </ul>
+        <p>Warm regards,<br/>Team Hrdaya Siddhi (iambangalorean.com)</p>
+        """
+        try:
+            _post_resend(
+                api_key,
+                {
+                    "from": from_email,
+                    "to": [user_email],
+                    "subject": "Hrdaya Siddhi Registration Confirmation",
+                    "html": user_html,
+                },
+            )
+        except Exception as exc:
+            print("Failed to send participant email:", exc)
+
+    admin_html = f"""
+    <h2>New Hrdaya Siddhi Registration</h2>
+    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse;">
+      <tr><th align="left">Full Name</th><td>{name}</td></tr>
+      <tr><th align="left">Age</th><td>{age}</td></tr>
+      <tr><th align="left">Phone</th><td>{phone}</td></tr>
+      <tr><th align="left">Email</th><td>{user_email}</td></tr>
+      <tr><th align="left">Selected Test</th><td>{test_type}</td></tr>
+      <tr><th align="left">Hospital</th><td>{hospital}</td></tr>
+      <tr><th align="left">Location</th><td>{location}</td></tr>
+      <tr><th align="left">Referral Source</th><td>{referral_display}</td></tr>
+    </table>
+    """
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return 200 <= resp.status < 300
-    except urllib.error.HTTPError as err:
-        print("Resend HTTP error:", err.code, err.read().decode("utf-8", errors="ignore"))
-        return False
-    except Exception as err:
-        print("Resend request error:", err)
-        return False
+        payload = {
+            "from": from_email,
+            "to": [admin_email],
+            "subject": f"New Registration: {name} - {test_type} ({hospital})",
+            "html": admin_html,
+        }
+        if user_email:
+            payload["reply_to"] = user_email
+        _post_resend(api_key, payload)
+    except Exception as exc:
+        print("Failed to send admin email:", exc)
+
+
+def save_registration_to_neon(data: dict) -> None:
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if not db_url:
+        raise RuntimeError("DATABASE_URL is not configured.")
+
+    name = str(data.get("name", "")).strip()
+    age_raw = data.get("age")
+    phone = str(data.get("phone", "")).strip()
+    email = str(data.get("email", "")).strip()
+    test_type = str(data.get("test", "")).strip()
+    hospital = str(data.get("hospital", "")).strip()
+    location = str(data.get("location", "")).strip()
+    referral = str(data.get("referral", "")).strip()
+    other_referral = str(
+        data.get("otherReferral", "") or data.get("other_referral", "")
+    ).strip()
+
+    if not name or not phone or not email or test_type not in ALLOWED_TESTS:
+        raise ValueError("Please complete all required registration fields.")
+
+    valid_locations = ALLOWED_HOSPITALS_BY_TEST.get(test_type, {}).get(hospital)
+    if not valid_locations or location not in valid_locations:
+        raise ValueError("Invalid hospital or location selection.")
+
+    age = int(age_raw) if age_raw not in (None, "") else None
+
+    conn = psycopg2.connect(db_url)
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO registrations (
+                        name, age, phone, email, test_type, hospital, location, referral, other_referral
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        name,
+                        age,
+                        phone,
+                        email,
+                        test_type,
+                        hospital,
+                        location,
+                        referral,
+                        other_referral or None,
+                    ),
+                )
+    finally:
+        conn.close()
 
 
 class handler(BaseHTTPRequestHandler):
-    def _send_json(self, status_code, payload):
-        body = json.dumps(payload).encode("utf-8")
+    def _send_json(self, status_code: int, body: dict) -> None:
+        encoded = json.dumps(body).encode("utf-8")
         self.send_response(status_code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Content-Length", str(len(encoded)))
         self.end_headers()
-        self.wfile.write(body)
+        self.wfile.write(encoded)
 
-    def do_OPTIONS(self):
-        self.send_response(204)
-        self.send_header("Allow", "POST, OPTIONS")
-        self.end_headers()
+    def do_OPTIONS(self) -> None:
+        self._send_json(200, {"ok": True})
 
-    def do_POST(self):
-        conn = None
-        cur = None
+    def do_POST(self) -> None:
         try:
-            content_length = int(self.headers.get("Content-Length", 0))
-            raw_body = self.rfile.read(content_length) if content_length > 0 else b"{}"
-            data = json.loads(raw_body.decode("utf-8"))
+            content_length = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(content_length).decode("utf-8")
+            data = json.loads(raw_body) if raw_body else {}
 
-            if not isinstance(data, dict):
-                self._send_json(400, {"error": "Invalid request payload."})
-                return
+            save_registration_to_neon(data)
+            send_registration_emails(data)
 
-            if not data.get("terms_accepted"):
-                self._send_json(400, {"error": "You must accept the terms and conditions."})
-                return
-
-            name = str(data.get("name", "")).strip()
-            if not re.fullmatch(r"[A-Za-z\s]{2,100}", name):
-                self._send_json(400, {"error": "Invalid name. Use only letters and spaces (2-100 characters)."})
-                return
-
-            try:
-                age = int(str(data.get("age", "")).strip())
-            except (ValueError, TypeError):
-                age = -1
-            if age < 1 or age > 120:
-                self._send_json(400, {"error": "Age must be a valid number between 1 and 120."})
-                return
-
-            phone_raw = str(data.get("phone", "")).strip()
-            digits_only = re.sub(r"\D", "", phone_raw)
-            if len(digits_only) != 10:
-                self._send_json(400, {"error": "Phone number must be exactly 10 digits."})
-                return
-            phone = digits_only
-
-            email = str(data.get("email", "")).strip()
-            if not re.fullmatch(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]{2,}", email):
-                self._send_json(400, {"error": "Please enter a valid email address."})
-                return
-
-            test = str(data.get("test", "")).strip()
-            if test not in ALLOWED_TESTS:
-                self._send_json(400, {"error": "Invalid test selection."})
-                return
-
-            hospital = str(data.get("hospital", "")).strip()
-            location = str(data.get("location", "")).strip()
-            if location not in HOSPITAL_LOCATIONS.get(hospital, []):
-                self._send_json(400, {"error": "Invalid hospital or location selection."})
-                return
-
-            referred_by_raw = str(data.get("referred_by", "")).strip()
-            referred_by_other = str(data.get("referred_by_other", "")).strip()
-            if referred_by_raw == "Other":
-                if not referred_by_other:
-                    self._send_json(400, {"error": "Please specify how you heard about the event."})
-                    return
-                referred_by = referred_by_other[:100]
-            else:
-                if referred_by_raw not in ALLOWED_REFERRALS:
-                    self._send_json(400, {"error": "Invalid referral source."})
-                    return
-                referred_by = referred_by_raw
-
-            database_url = os.environ.get("DATABASE_URL")
-            if not database_url:
-                self._send_json(500, {"error": "DATABASE_URL is not configured."})
-                return
-
-            conn = psycopg2.connect(database_url)
-            cur = conn.cursor()
-            cur.execute(
-                """
-                INSERT INTO registrations
-                (name, age, phone, email, test, hospital, location, referred_by)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-                """,
-                (name, age, phone, email, test, hospital, location, referred_by),
-            )
-            conn.commit()
-
-            email_sent = send_confirmation_email(
-                name=name,
-                age=age,
-                phone=phone,
-                email=email,
-                test=test,
-                hospital=hospital,
-                location=location,
-            )
-
-            self._send_json(
-                200,
-                {
-                    "success": True,
-                    "email_sent": email_sent,
-                    "message": (
-                        "Registration successful! A confirmation email has been sent."
-                        if email_sent
-                        else "Registration successful!"
-                    ),
-                },
-            )
-
-        except Exception as e:
-            self._send_json(500, {"error": str(e)})
-        finally:
-            if cur:
-                cur.close()
-            if conn:
-                conn.close()
+            self._send_json(200, {"ok": True, "message": "Registration saved."})
+        except ValueError as exc:
+            self._send_json(400, {"ok": False, "error": str(exc)})
+        except Exception as exc:
+            print("Registration error:", exc)
+            self._send_json(500, {"ok": False, "error": "Failed to process registration."})
