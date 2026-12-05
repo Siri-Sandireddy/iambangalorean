@@ -73,7 +73,7 @@ export default function Registration({ onBack }) {
         const trimmed = String(value || "").trim();
         if (!trimmed) return "Full name is required.";
         if (!/^[A-Za-z\s]{2,100}$/.test(trimmed)) {
-          return "Use only letters and spaces (2–100 characters).";
+          return "Name must contain only letters and spaces (2–100 characters).";
         }
         return "";
       }
@@ -82,7 +82,7 @@ export default function Registration({ onBack }) {
         if (!trimmed) return "Age is required.";
         const ageNum = Number(trimmed);
         if (!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
-          return "Enter a valid age between 1 and 120.";
+          return "Age must be a valid number between 1 and 120.";
         }
         return "";
       }
@@ -90,22 +90,21 @@ export default function Registration({ onBack }) {
         const trimmed = String(value || "").trim();
         if (!trimmed) return "Phone number is required.";
         const digitsOnly = trimmed.replace(/\D/g, "");
-        if (
-          !/^\+?[\d\s\-()]{7,20}$/.test(trimmed) ||
-          digitsOnly.length < 7 ||
-          digitsOnly.length > 15
-        ) {
-          return "Enter a valid phone number (7–15 digits, e.g., 9876543210).";
+        if (digitsOnly.length !== 10 || !/^\d{10}$/.test(digitsOnly)) {
+          return "Phone number must be exactly 10 digits (e.g., 9876543210).";
         }
         return "";
       }
       case "email": {
         const trimmed = String(value || "").trim();
         if (!trimmed) return "Email address is required.";
+        if (!trimmed.includes("@")) {
+          return "Email address must include '@' (e.g., name@example.com).";
+        }
         if (
           !/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]{2,}$/.test(trimmed)
         ) {
-          return "Enter a valid email address (e.g., name@example.com).";
+          return "Please enter a valid email with '@' and a domain (e.g., name@example.com).";
         }
         return "";
       }
@@ -228,7 +227,7 @@ export default function Registration({ onBack }) {
     if (errorKeys.length > 0) {
       setStatus({
         type: "error",
-        message: "Please fix the highlighted fields below before submitting.",
+        message: errors[errorKeys[0]] || "Please fix the highlighted fields below.",
       });
       const firstInvalidEl = document.getElementById(errorKeys[0]);
       if (firstInvalidEl) {
@@ -237,10 +236,12 @@ export default function Registration({ onBack }) {
       return;
     }
 
+    const cleanPhone = formData.phone.trim().replace(/\D/g, "");
+
     const payload = {
       name: formData.name.trim(),
       age: Number(formData.age.trim()),
-      phone: formData.phone.trim(),
+      phone: cleanPhone,
       email: formData.email.trim(),
       test: formData.test,
       hospital: formData.hospital,
@@ -376,13 +377,15 @@ export default function Registration({ onBack }) {
 
           <div style={styles.fieldGroup}>
             <label htmlFor="phone" style={styles.label}>
-              Phone Number <span style={styles.requiredMark}>*</span>
+              Phone Number (10 digits) <span style={styles.requiredMark}>*</span>
             </label>
             <input
               id="phone"
               name="phone"
               type="tel"
-              placeholder="e.g., 9876543210"
+              inputMode="numeric"
+              maxLength={10}
+              placeholder="Enter 10-digit phone number (e.g., 9876543210)"
               value={formData.phone}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -403,7 +406,7 @@ export default function Registration({ onBack }) {
               id="email"
               name="email"
               type="email"
-              placeholder="e.g., name@example.com"
+              placeholder="Enter email with @ (e.g., name@example.com)"
               value={formData.email}
               onChange={handleChange}
               onBlur={handleBlur}
