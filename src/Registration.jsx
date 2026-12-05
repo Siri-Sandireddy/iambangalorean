@@ -14,6 +14,38 @@ const ALLOWED_REFERRALS = [
   "Hospital Poster / Pamphlet",
 ];
 
+const DISCLAIMER_CLAUSES = [
+  {
+    title: "1. Purpose of the program",
+    body: "This website is intended solely for providing health-related information and awareness. The information published here is educational and must not be considered medical advice, diagnosis, prescription or treatment.",
+  },
+  {
+    title: "2. Hospital Information",
+    body: "Our role is limited to spreading awareness and providing information about hospitals, diagnostic centres and available healthcare facilities. We may provide information to users about relevant hospitals, but we do not own, operate, manage or control these institutions.",
+  },
+  {
+    title: "3. Hospital Responsibility",
+    body: "All medical consultations, screenings, diagnostic procedures, treatments, charges and healthcare services are the sole responsibility of the respective hospital or healthcare provider. Hrdaya Siddhi does not guarantee the quality, availability, accuracy or outcome of any hospital service and shall not be responsible for medical negligence, errors, complications or disputes arising between users and healthcare providers, to the extent permitted by law.",
+  },
+  {
+    title: "4. User Responsibility",
+    body: "Users are responsible for their own healthcare decisions and must consult qualified medical professionals before undergoing any screening, investigation or treatment. The decision to approach or choose a hospital rests entirely with the user.",
+  },
+  {
+    title: "5. Limitation of Liability",
+    body: "While reasonable efforts are made to provide reliable and updated information, Hrdaya Siddhi does not guarantee its completeness or accuracy. We shall not be liable for decisions, actions or consequences arising from the use of website information or third-party hospital services, except where liability cannot legally be excluded.",
+  },
+  {
+    title: "6. Acceptance",
+    body: "By accessing and using this website, users acknowledge that Hrdaya Siddhi functions solely as an information and awareness platform and does not provide medical or healthcare services.",
+    note: "Our mission is to create awareness, encourage early detection and help people access relevant healthcare information.",
+  },
+  {
+    title: "7. Legal Liability",
+    body: "Users shall have the right to take legal action against the concerned hospital for any medical negligence, inadequate services or treatment-related issues. The hospital shall be solely responsible for its medical services and outcomes. Hrdaya Siddhi shall not be responsible for hospital-related services.",
+  },
+];
+
 const INITIAL_FORM = {
   name: "",
   age: "",
@@ -63,7 +95,7 @@ export default function Registration({ onBack }) {
 
   const validateForm = () => {
     if (!formData.terms_accepted) {
-      return "Error: You must accept the terms and conditions to register.";
+      return "Error: You must accept the disclaimer and terms and conditions to register.";
     }
     if (!/^[A-Za-z\s]{2,100}$/.test(formData.name.trim())) {
       return "Error: Invalid name. Use only letters and spaces (2-100 characters).";
@@ -359,6 +391,38 @@ export default function Registration({ onBack }) {
           )}
 
           <div style={styles.termsBox}>
+            <div style={styles.disclaimerHeader}>
+              <div style={styles.disclaimerTitle}>DISCLAIMER</div>
+              <div style={styles.disclaimerSubtitle}>
+                Hrdaya Siddhi – I Am Bangalorean
+              </div>
+              <p style={styles.disclaimerIntro}>
+                Hrdaya Siddhi is an independent heart-health awareness initiative
+                dedicated to educating the public about heart attacks,
+                cardiovascular diseases, early detection and cardiac screening.
+              </p>
+            </div>
+
+            <div style={styles.disclaimerScrollBox} tabIndex={0}>
+              {DISCLAIMER_CLAUSES.map((clause, index) => (
+                <div
+                  key={clause.title}
+                  style={{
+                    ...styles.disclaimerClause,
+                    ...(index === DISCLAIMER_CLAUSES.length - 1
+                      ? styles.disclaimerClauseLast
+                      : {}),
+                  }}
+                >
+                  <h4 style={styles.disclaimerClauseTitle}>{clause.title}</h4>
+                  <p style={styles.disclaimerClauseBody}>{clause.body}</p>
+                  {clause.note && (
+                    <p style={styles.disclaimerClauseNote}>{clause.note}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+
             <label htmlFor="terms_accepted" style={styles.checkboxLabel}>
               <input
                 id="terms_accepted"
@@ -366,9 +430,12 @@ export default function Registration({ onBack }) {
                 type="checkbox"
                 checked={formData.terms_accepted}
                 onChange={handleChange}
+                style={styles.checkboxInput}
                 required
               />
-              <span>I accept the terms and conditions.</span>
+              <span>
+                I have read and accept the disclaimer and terms and conditions.
+              </span>
             </label>
           </div>
 
@@ -395,6 +462,7 @@ const styles = {
     padding: "2rem 1rem",
     fontFamily: "Inter, system-ui, sans-serif",
     boxSizing: "border-box",
+    textAlign: "left",
   },
   headerBar: {
     maxWidth: "800px",
@@ -454,18 +522,89 @@ const styles = {
   },
   termsBox: {
     backgroundColor: "#f8fafc",
+    border: "1px solid #cbd5e1",
+    borderLeft: "4px solid #475569",
+    borderRadius: "0.5rem",
+    padding: "1rem 1.15rem",
+    margin: "1.25rem 0",
+    textAlign: "left",
+  },
+  disclaimerHeader: {
+    marginBottom: "0.75rem",
+  },
+  disclaimerTitle: {
+    color: "#0f172a",
+    fontSize: "0.95rem",
+    fontWeight: "800",
+    letterSpacing: "0.03em",
+  },
+  disclaimerSubtitle: {
+    color: "#079b4b",
+    fontSize: "0.875rem",
+    fontWeight: "700",
+    marginTop: "0.15rem",
+    marginBottom: "0.45rem",
+  },
+  disclaimerIntro: {
+    margin: 0,
+    color: "#334155",
+    fontSize: "0.85rem",
+    lineHeight: "1.55",
+  },
+  disclaimerScrollBox: {
+    maxHeight: "220px",
+    overflowY: "auto",
+    backgroundColor: "#ffffff",
     border: "1px solid #e2e8f0",
     borderRadius: "0.375rem",
-    padding: "0.75rem 1rem",
-    margin: "1.25rem 0",
+    padding: "0.85rem 1rem",
+    marginBottom: "0.9rem",
+  },
+  disclaimerClause: {
+    marginBottom: "0.75rem",
+    paddingBottom: "0.75rem",
+    borderBottom: "1px solid #f1f5f9",
+  },
+  disclaimerClauseLast: {
+    marginBottom: 0,
+    paddingBottom: 0,
+    borderBottom: "none",
+  },
+  disclaimerClauseTitle: {
+    margin: "0 0 0.25rem 0",
+    color: "#0f172a",
+    fontSize: "0.85rem",
+    fontWeight: "700",
+  },
+  disclaimerClauseBody: {
+    margin: 0,
+    color: "#475569",
+    fontSize: "0.82rem",
+    lineHeight: "1.55",
+  },
+  disclaimerClauseNote: {
+    margin: "0.4rem 0 0 0",
+    color: "#079b4b",
+    fontSize: "0.82rem",
+    fontWeight: "600",
+    lineHeight: "1.5",
   },
   checkboxLabel: {
     display: "flex",
-    alignItems: "center",
-    gap: "0.5rem",
-    fontSize: "0.9rem",
+    alignItems: "flex-start",
+    gap: "0.55rem",
+    fontSize: "0.88rem",
+    fontWeight: "600",
     color: "#1e293b",
     cursor: "pointer",
+    lineHeight: "1.45",
+  },
+  checkboxInput: {
+    marginTop: "0.2rem",
+    width: "16px",
+    height: "16px",
+    accentColor: "#1e3a8a",
+    flexShrink: 0,
   },
   submitBtn: {
     width: "100%",
