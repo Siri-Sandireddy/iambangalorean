@@ -61,88 +61,179 @@ const INITIAL_FORM = {
 
 export default function Registration({ onBack }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
   const locationOptions = HOSPITAL_LOCATIONS[formData.hospital] || [];
 
+  const validateSingleField = (name, value, currentData = formData) => {
+    switch (name) {
+      case "name": {
+        const trimmed = String(value || "").trim();
+        if (!trimmed) return "Full name is required.";
+        if (!/^[A-Za-z\s]{2,100}$/.test(trimmed)) {
+          return "Use only letters and spaces (2–100 characters).";
+        }
+        return "";
+      }
+      case "age": {
+        const trimmed = String(value || "").trim();
+        if (!trimmed) return "Age is required.";
+        const ageNum = Number(trimmed);
+        if (!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
+          return "Enter a valid age between 1 and 120.";
+        }
+        return "";
+      }
+      case "phone": {
+        const trimmed = String(value || "").trim();
+        if (!trimmed) return "Phone number is required.";
+        const digitsOnly = trimmed.replace(/\D/g, "");
+        if (
+          !/^\+?[\d\s\-()]{7,20}$/.test(trimmed) ||
+          digitsOnly.length < 7 ||
+          digitsOnly.length > 15
+        ) {
+          return "Enter a valid phone number (7–15 digits, e.g., 9876543210).";
+        }
+        return "";
+      }
+      case "email": {
+        const trimmed = String(value || "").trim();
+        if (!trimmed) return "Email address is required.";
+        if (
+          !/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]{2,}$/.test(trimmed)
+        ) {
+          return "Enter a valid email address (e.g., name@example.com).";
+        }
+        return "";
+      }
+      case "test": {
+        if (!value) return "Please select a screening test (CAC or CCTA).";
+        if (!ALLOWED_TESTS.includes(value)) return "Invalid test selection.";
+        return "";
+      }
+      case "hospital": {
+        if (!value) return "Please select a hospital or diagnostic centre.";
+        if (!Object.prototype.hasOwnProperty.call(HOSPITAL_LOCATIONS, value)) {
+          return "Invalid hospital selection.";
+        }
+        return "";
+      }
+      case "location": {
+        const validLocations = HOSPITAL_LOCATIONS[currentData.hospital] || [];
+        if (!currentData.hospital) return "Please select a hospital first.";
+        if (!value) return "Please select a branch location.";
+        if (!validLocations.includes(value)) {
+          return "Invalid location for the selected hospital.";
+        }
+        return "";
+      }
+      case "referred_by": {
+        if (!value) return "Please select how you heard about Hrdaya Siddhi.";
+        if (value !== "Other" && !ALLOWED_REFERRALS.includes(value)) {
+          return "Invalid referral source.";
+        }
+        return "";
+      }
+      case "referred_by_other": {
+        if (currentData.referred_by === "Other") {
+          const trimmed = String(value || "").trim();
+          if (!trimmed) return "Please specify your referral source.";
+          if (trimmed.length < 2 || trimmed.length > 100) {
+            return "Referral details must be between 2 and 100 characters.";
+          }
+        }
+        return "";
+      }
+      case "terms_accepted": {
+        if (!value) {
+          return "You must read and accept the disclaimer and terms to register.";
+        }
+        return "";
+      }
+      default:
+        return "";
+    }
+  };
+
+  const validateAllFields = () => {
+    const errors = {};
+    Object.keys(INITIAL_FORM).forEach((key) => {
+      const err = validateSingleField(key, formData[key], formData);
+      if (err) errors[key] = err;
+    });
+    return errors;
+  };
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    const nextValue = type === "checkbox" ? checked : value;
 
     if (name === "hospital") {
-      setFormData((prev) => ({
+      const updated = { ...formData, hospital: value, location: "" };
+      setFormData(updated);
+      setFieldErrors((prev) => ({
         ...prev,
-        hospital: value,
+        hospital: validateSingleField("hospital", value, updated),
         location: "",
       }));
       return;
     }
 
     if (name === "referred_by") {
-      setFormData((prev) => ({
-        ...prev,
+      const updated = {
+        ...formData,
         referred_by: value,
-        referred_by_other: value === "Other" ? prev.referred_by_other : "",
+        referred_by_other: value === "Other" ? formData.referred_by_other : "",
+      };
+      setFormData(updated);
+      setFieldErrors((prev) => ({
+        ...prev,
+        referred_by: validateSingleField("referred_by", value, updated),
+        referred_by_other: "",
       }));
       return;
     }
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    const updated = { ...formData, [name]: nextValue };
+    setFormData(updated);
+
+    if (fieldErrors[name] || type === "checkbox" || e.target.tagName === "SELECT") {
+      setFieldErrors((prev) => ({
+        ...prev,
+        [name]: validateSingleField(name, nextValue, updated),
+      }));
+    }
   };
 
-  const validateForm = () => {
-    if (!formData.terms_accepted) {
-      return "Error: You must accept the disclaimer and terms and conditions to register.";
-    }
-    if (!/^[A-Za-z\s]{2,100}$/.test(formData.name.trim())) {
-      return "Error: Invalid name. Use only letters and spaces (2-100 characters).";
-    }
-    const ageNum = Number(formData.age.trim());
-    if (!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
-      return "Error: Age must be a valid number between 1 and 120.";
-    }
-    const phoneTrimmed = formData.phone.trim();
-    const digitsOnly = phoneTrimmed.replace(/\D/g, "");
-    if (
-      !/^\+?[\d\s\-()]{7,20}$/.test(phoneTrimmed) ||
-      digitsOnly.length < 7 ||
-      digitsOnly.length > 15
-    ) {
-      return "Error: Phone number must contain between 7 and 15 digits.";
-    }
-    if (
-      !/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]{2,}$/.test(
-        formData.email.trim()
-      )
-    ) {
-      return "Error: Please enter a valid email address with a proper domain (e.g., user@example.com).";
-    }
-    if (!ALLOWED_TESTS.includes(formData.test)) {
-      return "Error: Invalid test selection.";
-    }
-    if (!locationOptions.includes(formData.location)) {
-      return "Error: Invalid hospital or location selection.";
-    }
-    if (formData.referred_by === "Other") {
-      if (!formData.referred_by_other.trim()) {
-        return "Error: Please specify how you heard about the event.";
-      }
-    } else if (!ALLOWED_REFERRALS.includes(formData.referred_by)) {
-      return "Error: Invalid referral source.";
-    }
-    return null;
+  const handleBlur = (e) => {
+    const { name, value, type, checked } = e.target;
+    const fieldValue = type === "checkbox" ? checked : value;
+    setFieldErrors((prev) => ({
+      ...prev,
+      [name]: validateSingleField(name, fieldValue, formData),
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus(null);
 
-    const errorMessage = validateForm();
-    if (errorMessage) {
-      setStatus({ type: "error", message: errorMessage });
+    const errors = validateAllFields();
+    setFieldErrors(errors);
+
+    const errorKeys = Object.keys(errors);
+    if (errorKeys.length > 0) {
+      setStatus({
+        type: "error",
+        message: "Please fix the highlighted fields below before submitting.",
+      });
+      const firstInvalidEl = document.getElementById(errorKeys[0]);
+      if (firstInvalidEl) {
+        firstInvalidEl.focus();
+      }
       return;
     }
 
@@ -178,25 +269,35 @@ export default function Registration({ onBack }) {
       if (!res.ok) {
         setStatus({
           type: "error",
-          message: data.error || data.message || "Registration failed. Please try again.",
+          message:
+            data.error || data.message || "Registration failed. Please try again.",
         });
         return;
       }
 
       setStatus({
         type: "success",
-        message: data.message || "Registration Successful! Your details have been securely saved.",
+        message:
+          data.message ||
+          "Registration Successful! Your details have been securely saved.",
       });
       setFormData(INITIAL_FORM);
+      setFieldErrors({});
     } catch {
       setStatus({
         type: "error",
-        message: "Registration failed due to a network error. Please try again later.",
+        message:
+          "Registration failed due to a network error. Please try again later.",
       });
     } finally {
       setSubmitting(false);
     }
   };
+
+  const getInputStyle = (fieldName) => ({
+    ...styles.input,
+    ...(fieldErrors[fieldName] ? styles.inputError : {}),
+  });
 
   return (
     <div style={styles.container}>
@@ -219,7 +320,9 @@ export default function Registration({ onBack }) {
             role="alert"
             style={{
               ...styles.alert,
-              ...(status.type === "success" ? styles.alertSuccess : styles.alertError),
+              ...(status.type === "success"
+                ? styles.alertSuccess
+                : styles.alertError),
             }}
           >
             {status.message}
@@ -229,22 +332,28 @@ export default function Registration({ onBack }) {
         <form onSubmit={handleSubmit} noValidate>
           <div style={styles.fieldGroup}>
             <label htmlFor="name" style={styles.label}>
-              Full Name
+              Full Name <span style={styles.requiredMark}>*</span>
             </label>
             <input
               id="name"
               name="name"
               type="text"
+              placeholder="Enter your full name"
               value={formData.name}
               onChange={handleChange}
-              style={styles.input}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.name)}
+              style={getInputStyle("name")}
               required
             />
+            {fieldErrors.name && (
+              <p style={styles.errorText}>{fieldErrors.name}</p>
+            )}
           </div>
 
           <div style={styles.fieldGroup}>
             <label htmlFor="age" style={styles.label}>
-              Age
+              Age <span style={styles.requiredMark}>*</span>
             </label>
             <input
               id="age"
@@ -252,71 +361,96 @@ export default function Registration({ onBack }) {
               type="number"
               min="1"
               max="120"
+              placeholder="Enter your age"
               value={formData.age}
               onChange={handleChange}
-              style={styles.input}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.age)}
+              style={getInputStyle("age")}
               required
             />
+            {fieldErrors.age && (
+              <p style={styles.errorText}>{fieldErrors.age}</p>
+            )}
           </div>
 
           <div style={styles.fieldGroup}>
             <label htmlFor="phone" style={styles.label}>
-              Phone Number
+              Phone Number <span style={styles.requiredMark}>*</span>
             </label>
             <input
               id="phone"
               name="phone"
               type="tel"
+              placeholder="e.g., 9876543210"
               value={formData.phone}
               onChange={handleChange}
-              style={styles.input}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.phone)}
+              style={getInputStyle("phone")}
               required
             />
+            {fieldErrors.phone && (
+              <p style={styles.errorText}>{fieldErrors.phone}</p>
+            )}
           </div>
 
           <div style={styles.fieldGroup}>
             <label htmlFor="email" style={styles.label}>
-              Email Address
+              Email Address <span style={styles.requiredMark}>*</span>
             </label>
             <input
               id="email"
               name="email"
               type="email"
+              placeholder="e.g., name@example.com"
               value={formData.email}
               onChange={handleChange}
-              style={styles.input}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.email)}
+              style={getInputStyle("email")}
               required
             />
+            {fieldErrors.email && (
+              <p style={styles.errorText}>{fieldErrors.email}</p>
+            )}
           </div>
 
           <div style={styles.fieldGroup}>
             <label htmlFor="test" style={styles.label}>
-              Test
+              Test <span style={styles.requiredMark}>*</span>
             </label>
             <select
               id="test"
               name="test"
               value={formData.test}
               onChange={handleChange}
-              style={styles.input}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.test)}
+              style={getInputStyle("test")}
               required
             >
               <option value="">Select test</option>
               <option value="CAC">CAC</option>
               <option value="CCTA">CCTA</option>
             </select>
+            {fieldErrors.test && (
+              <p style={styles.errorText}>{fieldErrors.test}</p>
+            )}
           </div>
 
           <div style={styles.fieldGroup}>
             <label htmlFor="hospital" style={styles.label}>
-              Hospital
+              Hospital <span style={styles.requiredMark}>*</span>
             </label>
             <select
               id="hospital"
               name="hospital"
               value={formData.hospital}
               onChange={handleChange}
-              style={styles.input}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.hospital)}
+              style={getInputStyle("hospital")}
               required
             >
               <option value="">Select hospital</option>
@@ -324,19 +458,24 @@ export default function Registration({ onBack }) {
               <option value="Narayana Hospital">Narayana Hospital</option>
               <option value="Canva Diagnostics">Canva Diagnostics</option>
             </select>
+            {fieldErrors.hospital && (
+              <p style={styles.errorText}>{fieldErrors.hospital}</p>
+            )}
           </div>
 
           <div style={styles.fieldGroup}>
             <label htmlFor="location" style={styles.label}>
-              Location
+              Location <span style={styles.requiredMark}>*</span>
             </label>
             <select
               id="location"
               name="location"
               value={formData.location}
               onChange={handleChange}
+              onBlur={handleBlur}
               disabled={!formData.hospital}
-              style={styles.input}
+              aria-invalid={Boolean(fieldErrors.location)}
+              style={getInputStyle("location")}
               required
             >
               <option value="">
@@ -348,18 +487,23 @@ export default function Registration({ onBack }) {
                 </option>
               ))}
             </select>
+            {fieldErrors.location && (
+              <p style={styles.errorText}>{fieldErrors.location}</p>
+            )}
           </div>
 
           <div style={styles.fieldGroup}>
             <label htmlFor="referred_by" style={styles.label}>
-              Referred By
+              Referred By <span style={styles.requiredMark}>*</span>
             </label>
             <select
               id="referred_by"
               name="referred_by"
               value={formData.referred_by}
               onChange={handleChange}
-              style={styles.input}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.referred_by)}
+              style={getInputStyle("referred_by")}
               required
             >
               <option value="">Select referral source</option>
@@ -371,26 +515,40 @@ export default function Registration({ onBack }) {
               </option>
               <option value="Other">Other</option>
             </select>
+            {fieldErrors.referred_by && (
+              <p style={styles.errorText}>{fieldErrors.referred_by}</p>
+            )}
           </div>
 
           {formData.referred_by === "Other" && (
             <div style={styles.fieldGroup}>
               <label htmlFor="referred_by_other" style={styles.label}>
-                Please Specify
+                Please Specify <span style={styles.requiredMark}>*</span>
               </label>
               <input
                 id="referred_by_other"
                 name="referred_by_other"
                 type="text"
+                placeholder="Enter referral source"
                 value={formData.referred_by_other}
                 onChange={handleChange}
-                style={styles.input}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(fieldErrors.referred_by_other)}
+                style={getInputStyle("referred_by_other")}
                 required
               />
+              {fieldErrors.referred_by_other && (
+                <p style={styles.errorText}>{fieldErrors.referred_by_other}</p>
+              )}
             </div>
           )}
 
-          <div style={styles.termsBox}>
+          <div
+            style={{
+              ...styles.termsBox,
+              ...(fieldErrors.terms_accepted ? styles.termsBoxError : {}),
+            }}
+          >
             <div style={styles.disclaimerHeader}>
               <div style={styles.disclaimerTitle}>DISCLAIMER</div>
               <div style={styles.disclaimerSubtitle}>
@@ -430,13 +588,22 @@ export default function Registration({ onBack }) {
                 type="checkbox"
                 checked={formData.terms_accepted}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(fieldErrors.terms_accepted)}
                 style={styles.checkboxInput}
                 required
               />
               <span>
-                I have read and accept the disclaimer and terms and conditions.
+                I have read and accept the disclaimer and terms and conditions.{" "}
+                <span style={styles.requiredMark}>*</span>
               </span>
             </label>
+
+            {fieldErrors.terms_accepted && (
+              <p style={{ ...styles.errorText, marginTop: "0.5rem" }}>
+                {fieldErrors.terms_accepted}
+              </p>
+            )}
           </div>
 
           <button
@@ -510,6 +677,10 @@ const styles = {
     fontSize: "0.9rem",
     fontWeight: "600",
   },
+  requiredMark: {
+    color: "#dc2626",
+    fontWeight: "700",
+  },
   input: {
     width: "100%",
     padding: "0.625rem 0.75rem",
@@ -520,6 +691,16 @@ const styles = {
     backgroundColor: "#ffffff",
     boxSizing: "border-box",
   },
+  inputError: {
+    border: "1.5px solid #dc2626",
+    backgroundColor: "#fef2f2",
+  },
+  errorText: {
+    margin: "0.35rem 0 0 0",
+    color: "#dc2626",
+    fontSize: "0.82rem",
+    fontWeight: "600",
+  },
   termsBox: {
     backgroundColor: "#f8fafc",
     border: "1px solid #cbd5e1",
@@ -528,6 +709,11 @@ const styles = {
     padding: "1rem 1.15rem",
     margin: "1.25rem 0",
     textAlign: "left",
+  },
+  termsBoxError: {
+    border: "1.5px solid #dc2626",
+    borderLeft: "4px solid #dc2626",
+    backgroundColor: "#fef2f2",
   },
   disclaimerHeader: {
     marginBottom: "0.75rem",
