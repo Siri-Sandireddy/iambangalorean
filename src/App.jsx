@@ -61,6 +61,116 @@ const HOSPITAL_PARTNERS = [
   },
 ];
 
+function HrdayaDisclaimerSection({ defaultExpanded = true }) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
+
+  return (
+    <section className="hrdaya-disclaimer-section" aria-labelledby="disclaimer-heading">
+      <div className="disclaimer-header-row">
+        <div>
+          <span className="disclaimer-badge">LEGAL &amp; MEDICAL NOTICE</span>
+          <h2 id="disclaimer-heading">DISCLAIMER</h2>
+          <p className="disclaimer-brand-subtitle">Hrdaya Siddhi – I Am Bangalorean</p>
+        </div>
+
+        <button
+          type="button"
+          className="disclaimer-toggle-btn"
+          onClick={() => setExpanded((prev) => !prev)}
+          aria-expanded={expanded}
+        >
+          {expanded ? "Collapse Disclaimer ↑" : "Read Full Disclaimer ↓"}
+        </button>
+      </div>
+
+      <p className="disclaimer-intro">
+        Hrdaya Siddhi is an independent heart-health awareness initiative dedicated to
+        educating the public about heart attacks, cardiovascular diseases, early detection
+        and cardiac screening.
+      </p>
+
+      {expanded && (
+        <div className="disclaimer-clauses-grid">
+          <div className="disclaimer-clause-card">
+            <h3>1. Purpose of the program</h3>
+            <p>
+              This website is intended solely for providing health-related information and
+              awareness. The information published here is educational and must not be
+              considered medical advice, diagnosis, prescription or treatment.
+            </p>
+          </div>
+
+          <div className="disclaimer-clause-card">
+            <h3>2. Hospital Information</h3>
+            <p>
+              Our role is limited to spreading awareness and providing information about
+              hospitals, diagnostic centres and available healthcare facilities. We may
+              provide information to users about relevant hospitals, but we do not own,
+              operate, manage or control these institutions.
+            </p>
+          </div>
+
+          <div className="disclaimer-clause-card">
+            <h3>3. Hospital Responsibility</h3>
+            <p>
+              All medical consultations, screenings, diagnostic procedures, treatments,
+              charges and healthcare services are the sole responsibility of the respective
+              hospital or healthcare provider. Hrdaya Siddhi does not guarantee the quality,
+              availability, accuracy or outcome of any hospital service and shall not be
+              responsible for medical negligence, errors, complications or disputes arising
+              between users and healthcare providers, to the extent permitted by law.
+            </p>
+          </div>
+
+          <div className="disclaimer-clause-card">
+            <h3>4. User Responsibility</h3>
+            <p>
+              Users are responsible for their own healthcare decisions and must consult
+              qualified medical professionals before undergoing any screening, investigation
+              or treatment. The decision to approach or choose a hospital rests entirely
+              with the user.
+            </p>
+          </div>
+
+          <div className="disclaimer-clause-card">
+            <h3>5. Limitation of Liability</h3>
+            <p>
+              While reasonable efforts are made to provide reliable and updated information,
+              Hrdaya Siddhi does not guarantee its completeness or accuracy. We shall not be
+              liable for decisions, actions or consequences arising from the use of website
+              information or third-party hospital services, except where liability cannot
+              legally be excluded.
+            </p>
+          </div>
+
+          <div className="disclaimer-clause-card">
+            <h3>6. Acceptance</h3>
+            <p>
+              By accessing and using this website, users acknowledge that Hrdaya Siddhi
+              functions solely as an information and awareness platform and does not
+              provide medical or healthcare services.
+            </p>
+            <p className="disclaimer-mission-note">
+              Our mission is to create awareness, encourage early detection and help people
+              access relevant healthcare information.
+            </p>
+          </div>
+
+          <div className="disclaimer-clause-card disclaimer-clause-full">
+            <h3>7. Legal Liability</h3>
+            <p>
+              Users shall have the right to take legal action against the concerned hospital
+              for any medical negligence, inadequate services or treatment-related issues.
+              The hospital shall be solely responsible for its medical services and
+              outcomes. Hrdaya Siddhi shall not be responsible for hospital-related services.
+            </p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function DoctorTestVideoCard({ title, doctorNote, embedUrl, watchUrl }) {
   const [magnified, setMagnified] = useState(false);
 
@@ -280,11 +390,7 @@ function AwarenessOrCctaPage({ mode }) {
           </button>
         </section>
 
-        <p className="medical-disclaimer">
-          The information provided is for general awareness and educational
-          purposes only. It is not a substitute for professional medical
-          advice, diagnosis or treatment.
-        </p>
+        <HrdayaDisclaimerSection defaultExpanded={false} />
       </main>
     </div>
   );
@@ -593,6 +699,9 @@ function HrdayaSiddhiPage() {
         <section id="register" className="initiative-register-section">
           <Registration />
         </section>
+
+        {/* 6th ORDER: DISCLAIMER */}
+        <HrdayaDisclaimerSection defaultExpanded={true} />
       </main>
     </div>
   );
