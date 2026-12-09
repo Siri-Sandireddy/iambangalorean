@@ -18,7 +18,7 @@ const PARTNERS = [
     mou: null,
     aboutTitle: "About Narayana Health",
     about: [
-      "Who We Are: We don't just treat patients, we transform lives. Narayana Health combines cutting-edge technology with genuine compassion to deliver exceptional care at affordable costs. With over two decades of excellence and millions served, we've proven that world-class healthcare can be accessible to all.",
+      "Narayana Health combines cutting-edge technology with genuine compassion to deliver exceptional care at affordable costs. With over two decades of excellence and millions served, we've proven that world-class healthcare can be accessible to all.",
     ],
     milestones: [
       {
@@ -54,11 +54,13 @@ const PARTNERS = [
     mou: null,
     aboutTitle: "About Us",
     about: [
-      "Kanva Diagnostic Services Private Limited was started on 7th April 1996 on World Health Day at Ramamandir Road, Rajajinagar. The occasion was attended and blessed by Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt.",
-      "We provided commendable health care facilities with impeccable accuracy and courteous, impressive service, and within two years achieved a resounding success. In April 2002, Kanva became a Private Limited Company, and on 31st October 2002 moved to its current premises at #2/10, 4th N Block, Dr Rajkumar Road, Rajajinagar, Bangalore – 560056, blessed by the presence of Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt and Sri Sri Shivakumara Swamiji of Siddaganga Mutt.",
-      "Kanva Diagnostic Services Private Limited is today considered one of the best diagnostic centres of the city. It is known for affable, affordable, efficient and chivalrous services. Our medical fraternity and staff are considerate, courteous, gracious and polite, and our centre is known for its hygienic and friendly ambience.",
-      "Having achieved a good name and reputation, and sensing the inadequacy of cancer care facilities, we extended the establishment to a newly built centre on 21st February 2019 at #744, 11th Block, 2nd Stage, Nagarbhavi, Bangalore – 560072. We have upgraded the technology to 3 Tesla MRI, 128 slice CT, PET scan, Gamma Camera, Chemotherapy units, Lithotripsy and CBCT for Dental Care, along with most advanced diagnostic services under one roof.",
-      "All these accomplishments were possible only with your constant help, support and advice. We shall strive hard in future too to provide state-of-the-art facilities to the common man.",
+      "Kanva Diagnostic Services Private Limited was started on 7th April 1996 on World Health Day at Ramamandir Road, Rajajinagar. This occasion was attended and blessed by Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt. The august presence of my favorite teachers Mr Subbarayappa Sir, Dr K G Das Sir, Justice K Ramachandraiah and Justice Venkataraman made this occasion an indelible event.",
+      "We provided commendable health care facilities with impeccable accuracy and courteous, impressive service, and within two years we got a resounding success. In April 2002, Kanva became a Private Limited Company, and on 31st October 2002 we moved to the current premises, #2/10, 4th N Block, Dr Rajkumar Road, Rajajinagar, Bangalore – 560056, which was blessed by the presence of Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt & Sri Sri Shivakumara Swamiji of Siddaganga Mutt.",
+      "Kanva Diagnostic Services Private Limited today is considered to be one of the best Diagnostic Centres of the city. It is known for affable, affordable, efficient, chivalrous services. Our medical fraternity and the staff are considerate, courteous, gracious and polite. Our centre is known for its hygienic and friendly ambience.",
+      "We are proud to say that, having achieved a good name and reputation and sensing the inadequacy of cancer care facilities, we have extended the establishment to our newly built centre on 21st February 2019 at #744, 11th Block, 2nd Stage, Nagarbhavi, Bangalore – 560072. We have upgraded the technology to 3 Tesla MRI, 128 slice CT, PET scan, Gamma Camera, Chemotherapy units, Lithotripsy, CBCT for Dental Care along with most of the advanced diagnostic services under one roof.",
+      "Dear Colleagues, all these accomplishments were possible and achievable only with your constant help, support and advice.",
+      "We shall strive hard in future too to provide state-of-the-art facilities to the common man.",
+      "It is said, “When God could not come to the earth to serve mankind, He created the Doctors.” This is very true, dear friends. Let us continue our journey of fulfilling our duties to humanity and attain the peak.",
     ],
     milestones: [],
     testLocation: {
@@ -78,9 +80,10 @@ const PARTNERS = [
     mou: null,
     aboutTitle: "About Bangalore Hospitals",
     about: [
-      "Bangalore Hospitals (a unit of Surapaneni Healthcare Pvt Ltd) has delivered compassionate, cutting-edge care for over 30 years. With two convenient locations in Jayanagar and Kengeri, they put your health first, every step of the way.",
-      "Our Legacy: Established in 1991 in Jayanagar, Bangalore Hospitals stands as a testament to our commitment to healthcare excellence. Founded by visionaries with a passion for transformative healthcare, the institution has been at the forefront of medical advancements in Bangalore, earning the trust of the community through decades of dedicated service. Expanding the mission, a second, state-of-the-art 150-bed tertiary care facility was opened in Kengeri, making advanced, affordable healthcare accessible to more communities.",
-      "Our Vision: To be a trusted leader in healthcare, transforming neighbourhood hospitals into centres of excellence, innovation and compassion. We envision a future where every patient in India has access to the most advanced medical technology and world-class care without the need to seek treatment abroad. Through integrity, expertise and patient-first values, we aim to set new standards in healthcare, making quality treatment accessible, ethical and life-changing.",
+      "For over 30 years, Bangalore Hospitals has delivered compassionate, cutting-edge care. With two convenient locations in Jayanagar and Kengeri, we’re here to put your health first, every step of the way.",
+      "Our Legacy: Bangalore Hospitals, established in 1991 in Jayanagar, stands as a testament to our commitment to healthcare excellence. Founded by visionaries with a passion for transformative healthcare, our institution has been at the forefront of medical advancements in Bangalore. We’ve earned the trust of the community through decades of dedicated service, setting benchmarks in patient care and clinical excellence.",
+      "Expanding our mission, Bangalore Hospitals proudly opened a second, state-of-the-art 150-bed tertiary care facility in Kengeri, making advanced, affordable healthcare accessible to more communities.",
+      "Our Vision: To be a trusted leader in healthcare, transforming neighborhood hospitals into centers of excellence, innovation, and compassion. We envision a future where every patient in India has access to the most advanced medical technology and world-class care without the need to seek treatment abroad. Through integrity, expertise, and patient-first values, we aim to set new standards in healthcare, making quality treatment accessible, ethical, and life-changing.",
     ],
     milestones: [],
     testLocation: {
@@ -103,7 +106,8 @@ const PARTNERS = [
     about: [
       "Tenet Medcorp Private Limited is a company incorporated with the objective of establishing high quality diagnostic laboratories across India under the brand name of Tenet Diagnostics.",
       "At Tenet, we are committed to actively partnering with corporate clients to offer comprehensive health screening services. We also provide occupational health education and expert guidance on health risks, including exposure to specific workplace hazards.",
-      "We leverage cutting-edge technology and advanced diagnostic tools to ensure precision, efficiency and accuracy in every test we conduct. Our state-of-the-art laboratories are designed to meet global standards, ensuring that patients and partners alike receive the highest quality of diagnostic care.",
+      "We leverage cutting-edge technology and advanced diagnostic tools to ensure precision, efficiency, and accuracy in every test we conduct. Our state-of-the-art laboratories are designed to meet global standards, ensuring that patients and partners alike receive the highest quality of diagnostic care.",
+      "Tenet’s values, which guide Tenet Diagnostics’ mission every day, are an expression of the vision and intent of our founders.",
     ],
     milestones: [],
     testLocation: {
