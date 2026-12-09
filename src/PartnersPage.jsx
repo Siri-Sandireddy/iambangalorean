@@ -16,6 +16,8 @@ const PARTNERS = [
     name: "Narayana Health",
     logo: "/partners/narayana.jpg",
     mou: null,
+    photo: "/partners/narayana-mou-photo.jpeg",
+    photoCaption: "MOU exchange with Narayana Health",
     aboutTitle: "About Narayana Health",
     about: [
       "Narayana Health combines cutting-edge technology with genuine compassion to deliver exceptional care at affordable costs. With over two decades of excellence and millions served, we've proven that world-class healthcare can be accessible to all.",
@@ -268,6 +270,14 @@ export default function PartnerDetailPage() {
             </a>
           ) : (
             <p className="pp-muted">MOU document will be available soon.</p>
+          )}
+          {partner.photo && (
+            <figure className="pp-photo">
+              <img src={partner.photo} alt={partner.photoCaption || partner.name} />
+              {partner.photoCaption && (
+                <figcaption>{partner.photoCaption}</figcaption>
+              )}
+            </figure>
           )}
         </section>
 
