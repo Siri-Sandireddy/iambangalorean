@@ -1,0 +1,316 @@
+import React, { useEffect } from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import "./PartnersPage.css";
+
+/* =========================================================
+   HOW TO UPDATE THIS PAGE
+   - Logo: put the file in /public/partners/ and set  logo: "/partners/narayana.png"
+   - MOU : put the PDF in /public/partners/ and set   mou:  "/partners/narayana-mou.pdf"
+   While logo / mou are null, a placeholder is shown automatically.
+========================================================= */
+
+const PARTNERS = [
+  {
+    id: "narayana",
+    badge: "CARDIAC & MULTISPECIALITY",
+    name: "Narayana Health",
+    logo: "/partners/narayana.jpg",
+    mou: null,
+    aboutTitle: "About Narayana Health",
+    about: [
+      "Who We Are: We don't just treat patients, we transform lives. Narayana Health combines cutting-edge technology with genuine compassion to deliver exceptional care at affordable costs. With over two decades of excellence and millions served, we've proven that world-class healthcare can be accessible to all.",
+    ],
+    milestones: [
+      {
+        year: "2023",
+        title: "Guinness World Record",
+        text: "Sets a Guinness World Record for conducting the highest number of ECGs in a single day at a single venue.",
+      },
+      {
+        year: "CAP",
+        title: "CAP Accreditation",
+        text: "Narayana Health – Laboratory Services gets the prestigious CAP accreditation, becoming the first hospital in South India and the fourth in India to achieve this distinction.",
+      },
+      {
+        year: "JCI",
+        title: "JCI Enterprise Accreditation",
+        text: "Narayana Health gets International JCI Enterprise Accreditation, becoming the first hospital group in the country to achieve this milestone.",
+      },
+    ],
+    testLocation: {
+      name: "Narayana Hospital – Banashankari",
+      address:
+        "634, Outer Ring Rd, 2nd Phase, TMC Layout, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085",
+      phone: "",
+      mapUrl: "https://maps.app.goo.gl/TFHt1XssmxnCYRny9",
+    },
+    registerUrl: "/hrdayasiddhi#register",
+  },
+  {
+    id: "kanva",
+    badge: "DIAGNOSTIC SERVICES",
+    name: "Kanva Diagnostic Services",
+    logo: "/partners/kanva.png",
+    mou: null,
+    aboutTitle: "About Us",
+    about: [
+      "Kanva Diagnostic Services Private Limited was started on 7th April 1996 on World Health Day at Ramamandir Road, Rajajinagar. The occasion was attended and blessed by Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt.",
+      "We provided commendable health care facilities with impeccable accuracy and courteous, impressive service, and within two years achieved a resounding success. In April 2002, Kanva became a Private Limited Company, and on 31st October 2002 moved to its current premises at #2/10, 4th N Block, Dr Rajkumar Road, Rajajinagar, Bangalore – 560056, blessed by the presence of Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt and Sri Sri Shivakumara Swamiji of Siddaganga Mutt.",
+      "Kanva Diagnostic Services Private Limited is today considered one of the best diagnostic centres of the city. It is known for affable, affordable, efficient and chivalrous services. Our medical fraternity and staff are considerate, courteous, gracious and polite, and our centre is known for its hygienic and friendly ambience.",
+      "Having achieved a good name and reputation, and sensing the inadequacy of cancer care facilities, we extended the establishment to a newly built centre on 21st February 2019 at #744, 11th Block, 2nd Stage, Nagarbhavi, Bangalore – 560072. We have upgraded the technology to 3 Tesla MRI, 128 slice CT, PET scan, Gamma Camera, Chemotherapy units, Lithotripsy and CBCT for Dental Care, along with most advanced diagnostic services under one roof.",
+      "All these accomplishments were possible only with your constant help, support and advice. We shall strive hard in future too to provide state-of-the-art facilities to the common man.",
+    ],
+    milestones: [],
+    testLocation: {
+      name: "Kanva Diagnostic Services – Rajajinagar",
+      address:
+        "#2/10, Dr. Rajkumar Road, 4th N Block, Rajajinagar, Bengaluru – 560010",
+      phone: "+91 96202 20465 (Help Desk / WhatsApp) • 080 6909 4001",
+      mapUrl: "https://share.google/YaCYHC6HQl8FI8Uym",
+    },
+    registerUrl: "/hrdayasiddhi#register",
+  },
+  {
+    id: "bangalore-hospitals",
+    badge: "BENGALURU HOSPITAL CARE",
+    name: "Bangalore Hospitals",
+    logo: "/partners/bangalore-hospitals.jpg",
+    mou: null,
+    aboutTitle: "About Bangalore Hospitals",
+    about: [
+      "Bangalore Hospitals (a unit of Surapaneni Healthcare Pvt Ltd) has delivered compassionate, cutting-edge care for over 30 years. With two convenient locations in Jayanagar and Kengeri, they put your health first, every step of the way.",
+      "Our Legacy: Established in 1991 in Jayanagar, Bangalore Hospitals stands as a testament to our commitment to healthcare excellence. Founded by visionaries with a passion for transformative healthcare, the institution has been at the forefront of medical advancements in Bangalore, earning the trust of the community through decades of dedicated service. Expanding the mission, a second, state-of-the-art 150-bed tertiary care facility was opened in Kengeri, making advanced, affordable healthcare accessible to more communities.",
+      "Our Vision: To be a trusted leader in healthcare, transforming neighbourhood hospitals into centres of excellence, innovation and compassion. We envision a future where every patient in India has access to the most advanced medical technology and world-class care without the need to seek treatment abroad. Through integrity, expertise and patient-first values, we aim to set new standards in healthcare, making quality treatment accessible, ethical and life-changing.",
+    ],
+    milestones: [],
+    testLocation: {
+      name: "Bangalore Hospitals – Basavanagudi",
+      address:
+        "202, Rashtriya Vidyalaya Rd, 2nd Block, Basavanagudi, Bengaluru, Karnataka",
+      phone:
+        "+91 83173 10513 (Appointments) • +91 70192 29842 / 080 4118 7600 (Emergency 24/7)",
+      mapUrl: "https://maps.app.goo.gl/xuyvGSkiynz53AYz9",
+    },
+    registerUrl: "/hrdayasiddhi#register",
+  },
+  {
+    id: "tenet",
+    badge: "DIAGNOSTICS & IMAGING",
+    name: "Tenet Diagnostics",
+    logo: "/partners/tenet.jpg",
+    mou: null,
+    aboutTitle: "Tenet Medcorp Private Limited",
+    about: [
+      "Tenet Medcorp Private Limited is a company incorporated with the objective of establishing high quality diagnostic laboratories across India under the brand name of Tenet Diagnostics.",
+      "At Tenet, we are committed to actively partnering with corporate clients to offer comprehensive health screening services. We also provide occupational health education and expert guidance on health risks, including exposure to specific workplace hazards.",
+      "We leverage cutting-edge technology and advanced diagnostic tools to ensure precision, efficiency and accuracy in every test we conduct. Our state-of-the-art laboratories are designed to meet global standards, ensuring that patients and partners alike receive the highest quality of diagnostic care.",
+    ],
+    milestones: [],
+    testLocation: {
+      name: "Tenet Diagnostics Centre – Jayanagar",
+      address:
+        "No. 6a, 6, 27th Cross, 7th Block, Jayanagar, Bengaluru, Karnataka 560070",
+      phone: "+91 80 4936 4444",
+      mapUrl: "https://share.google/EDnAo2XrvXAe08XIl",
+    },
+    registerUrl: "/hrdayasiddhi#register",
+  },
+];
+
+function PartnerLogo({ partner }) {
+  if (partner.logo) {
+    return (
+      <img
+        src={partner.logo}
+        alt={`${partner.name} logo`}
+        className="pp-partner-logo-img"
+      />
+    );
+  }
+  const initials = partner.name
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("");
+  return (
+    <div className="pp-partner-logo-placeholder" aria-label={`${partner.name} logo`}>
+      {initials}
+    </div>
+  );
+}
+
+export default function PartnerDetailPage() {
+  const { partnerId } = useParams();
+  const partner = PARTNERS.find((p) => p.id === partnerId);
+
+  // Keep these pages out of search engines: they are only reachable from the
+  // Hrdaya Siddhi "Partners" section, never from the main navigation.
+  useEffect(() => {
+    if (!partner) return;
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow";
+    document.head.appendChild(meta);
+    const prevTitle = document.title;
+    document.title = `${partner.name} | Hrdaya Siddhi Partner`;
+    window.scrollTo(0, 0);
+    return () => {
+      document.head.removeChild(meta);
+      document.title = prevTitle;
+    };
+  }, [partner]);
+
+  if (!partner) return <Navigate to="/hrdayasiddhi" replace />;
+
+  const loc = partner.testLocation;
+  const others = PARTNERS.filter((p) => p.id !== partner.id);
+
+  return (
+    <div className="hrdaya-page pp-page">
+      <header className="detail-header">
+        <img
+          src="/iambangalorean.jpeg"
+          alt="Bangalorean.com"
+          className="detail-site-logo"
+        />
+        <Link className="back-home-btn" to="/hrdayasiddhi">
+          ← Back to Hrdaya Siddhi
+        </Link>
+      </header>
+
+      <main className="pp-main">
+        {/* 1. Lions / LEO / District logos + Hrdaya Siddhi logo */}
+        <div className="pp-branding">
+          <div className="pp-branding-left">
+            <img src="/lions-logo.png" alt="Lions Club" className="pp-brand-logo" />
+            <img
+              src="/district-logo.png"
+              alt="Lions District 317F"
+              className="pp-brand-logo pp-brand-district"
+            />
+            <img src="/leologo.png" alt="LEO Club" className="pp-brand-logo" />
+          </div>
+          <img
+            src="/hrdaya-siddhi.jpeg"
+            alt="Hrdaya Siddhi"
+            className="pp-brand-hrdaya"
+          />
+        </div>
+
+        {/* 2. Title */}
+        <section className="pp-hero">
+          <span className="pp-tag">{partner.badge}</span>
+          <h1>{partner.name}</h1>
+          <p className="pp-hero-sub">
+            Hospital &amp; Diagnostic Partner for the Hrdaya Siddhi Project
+          </p>
+        </section>
+
+        {/* 3. Objective + Our Approach */}
+        <section className="pp-objective-grid">
+          <div className="pp-objective">
+            <h2>Objective</h2>
+            <p>
+              Hrdaya Siddhi aims to spread heart-attack awareness and make early
+              detection easy and affordable for every Bangalorean.
+            </p>
+          </div>
+          <div className="pp-objective">
+            <h2>Our Approach</h2>
+            <p>
+              We work with trusted hospitals and diagnostic centres across
+              Bengaluru so that anyone can get a heart screening close to home,
+              with clear information on where to go and how to register.
+            </p>
+          </div>
+        </section>
+
+        {/* 4. Partner introduction + logo */}
+        <section className="pp-intro">
+          <div className="pp-intro-logo">
+            <PartnerLogo partner={partner} />
+          </div>
+          <div className="pp-intro-text">
+            <h2>{partner.aboutTitle}</h2>
+            {partner.about.map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
+        </section>
+
+        {partner.milestones.length > 0 && (
+          <section className="pp-milestones">
+            {partner.milestones.map((m) => (
+              <div className="pp-milestone" key={m.title}>
+                <span className="pp-milestone-year">{m.year}</span>
+                <h3>{m.title}</h3>
+                <p>{m.text}</p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* 5. MOU */}
+        <section className="pp-card">
+          <h2>MOU with the Partner</h2>
+          {partner.mou ? (
+            <a
+              href={partner.mou}
+              target="_blank"
+              rel="noreferrer"
+              className="pp-btn pp-btn-outline"
+            >
+              View MOU (PDF) ↗
+            </a>
+          ) : (
+            <p className="pp-muted">MOU document will be available soon.</p>
+          )}
+        </section>
+
+        {/* 6. Address for tests */}
+        <section className="pp-card">
+          <h2>Address for the Test</h2>
+          <p className="pp-loc-name">{loc.name}</p>
+          {loc.address && <p>{loc.address}</p>}
+          {loc.phone && <p className="pp-muted">📞 {loc.phone}</p>}
+          {loc.mapUrl && (
+            <a
+              href={loc.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="pp-btn pp-btn-outline"
+            >
+              Open in Google Maps ↗
+            </a>
+          )}
+        </section>
+
+        {/* 7. Register */}
+        <section className="pp-card pp-register-card">
+          <h2>Register for the Test / Hrdaya Siddhi Program</h2>
+          <p>Book your Hrdaya Siddhi heart screening at this centre.</p>
+          <Link to={partner.registerUrl} className="pp-btn pp-btn-primary">
+            Register Now →
+          </Link>
+        </section>
+
+        <section className="pp-others">
+          <h3>Other Hrdaya Siddhi Partners</h3>
+          <div className="pp-others-row">
+            {others.map((o) => (
+              <Link key={o.id} to={`/hrdayasiddhi/partners/${o.id}`}>
+                {o.name} →
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <p className="pp-footnote">
+          Hrdaya Siddhi only shares information about partner hospitals and
+          diagnostic centres. All medical services are the responsibility of the
+          respective healthcare provider.
+        </p>
+      </main>
+    </div>
+  );
+}

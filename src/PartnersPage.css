@@ -1,0 +1,378 @@
+/* =========================================
+   HRDAYA SIDDHI – PARTNER DETAIL PAGES
+   (all classes prefixed pp- to avoid clashes)
+========================================= */
+
+.pp-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+  box-sizing: border-box;
+}
+
+.pp-branding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 20px 32px;
+  background: #fff;
+  border: 1px solid #dce5ee;
+  border-radius: 20px;
+}
+
+.pp-branding-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.pp-brand-logo {
+  height: 84px;
+  width: auto;
+  object-fit: contain;
+}
+
+.pp-brand-district {
+  height: 96px;
+}
+
+.pp-brand-hrdaya {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.pp-hero {
+  margin-top: 32px;
+  padding: 56px 40px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #dce5ee;
+  border-left: 8px solid #df7900;
+  border-radius: 24px;
+}
+
+.pp-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #fff4e5;
+  color: #c86400;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.pp-hero h1 {
+  margin: 18px 0 10px;
+  color: #26364b;
+  font-size: 56px;
+  line-height: 1.15;
+}
+
+.pp-hero-sub {
+  margin: 0;
+  color: #c86400;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.pp-objective-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.pp-objective {
+  padding: 36px;
+  background: #f8fbfd;
+  border: 2px solid #dbe4ee;
+  border-radius: 20px;
+}
+
+.pp-objective h2 {
+  margin: 0 0 14px;
+  color: #079b4b;
+  font-size: 32px;
+}
+
+.pp-objective p {
+  margin: 0;
+  color: #3f536b;
+  font-size: 20px;
+  line-height: 1.75;
+}
+
+.pp-intro {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  margin-top: 32px;
+  padding: 48px 40px;
+  background: #fff;
+  border: 1px solid #dce5ee;
+  border-radius: 24px;
+}
+
+.pp-intro-logo {
+  flex: 0 0 280px;
+  display: flex;
+  justify-content: center;
+}
+
+.pp-partner-logo-img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
+}
+
+.pp-partner-logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 180px;
+  border: 3px dashed #c5d3e0;
+  border-radius: 20px;
+  background: #f8fbfd;
+  color: #8fa3b8;
+  font-size: 56px;
+  font-weight: 800;
+}
+
+.pp-intro-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pp-intro-text h2 {
+  margin: 0 0 20px;
+  color: #26364b;
+  font-size: 38px;
+}
+
+.pp-intro-text p {
+  margin: 0 0 20px;
+  color: #3f536b;
+  font-size: 20px;
+  line-height: 1.85;
+}
+
+.pp-milestones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.pp-milestone {
+  padding: 32px;
+  background: #f8fbfd;
+  border: 2px solid #dbe4ee;
+  border-radius: 20px;
+}
+
+.pp-milestone-year {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #079b4b;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pp-milestone h3 {
+  margin: 18px 0 10px;
+  color: #26364b;
+  font-size: 26px;
+}
+
+.pp-milestone p {
+  margin: 0;
+  color: #3f536b;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.pp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 32px;
+  padding: 40px;
+  background: #fff;
+  border: 2px solid #dbe4ee;
+  border-radius: 24px;
+}
+
+.pp-card h2 {
+  margin: 0;
+  color: #26364b;
+  font-size: 34px;
+}
+
+.pp-card p {
+  margin: 0;
+  color: #3f536b;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.pp-loc-name {
+  font-weight: 800;
+  font-size: 24px !important;
+  color: #26364b !important;
+}
+
+.pp-muted {
+  color: #6b7d92 !important;
+}
+
+.pp-register-card {
+  background: #effaf4;
+  border-color: #9ad9b9;
+}
+
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pp-btn-outline {
+  background: #fff;
+  border: 2px solid #079b4b;
+  color: #079b4b;
+}
+
+.pp-btn-outline:hover {
+  background: #079b4b;
+  color: #fff;
+}
+
+.pp-btn-primary {
+  background: #079b4b;
+  border: 2px solid #079b4b;
+  color: #fff;
+}
+
+.pp-btn-primary:hover {
+  background: #067f3d;
+}
+
+.pp-others {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.pp-others h3 {
+  margin: 0 0 16px;
+  color: #26364b;
+  font-size: 24px;
+}
+
+.pp-others-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.pp-others-row a {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #eef3f8;
+  color: #26364b;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pp-others-row a:hover {
+  background: #079b4b;
+  color: #fff;
+}
+
+.pp-footnote {
+  margin-top: 36px;
+  text-align: center;
+  color: #6b7d92;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .pp-objective-grid,
+  .pp-milestones {
+    grid-template-columns: 1fr;
+  }
+  .pp-intro {
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .pp-intro-logo {
+    flex: none;
+  }
+  .pp-hero h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pp-main {
+    padding: 16px 14px 50px;
+  }
+  .pp-branding {
+    padding: 14px;
+    justify-content: center;
+  }
+  .pp-brand-logo,
+  .pp-brand-district,
+  .pp-brand-hrdaya {
+    height: 56px;
+  }
+  .pp-hero,
+  .pp-intro,
+  .pp-card,
+  .pp-objective {
+    padding: 24px 18px;
+  }
+  .pp-hero h1 {
+    font-size: 32px;
+  }
+  .pp-hero-sub {
+    font-size: 17px;
+  }
+  .pp-objective h2,
+  .pp-card h2,
+  .pp-intro-text h2 {
+    font-size: 26px;
+  }
+  .pp-objective p,
+  .pp-intro-text p,
+  .pp-card p {
+    font-size: 17px;
+  }
+  .pp-btn {
+    font-size: 17px;
+    padding: 14px 22px;
+  }
+}

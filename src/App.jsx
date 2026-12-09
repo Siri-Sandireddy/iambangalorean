@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate } from "react-router-dom";
 import Registration from "./Registration";
+import PartnerDetailPage from "./PartnersPage";
 import "./App.css";
 
 const TEST_VIDEOS = [
@@ -25,6 +26,7 @@ const TEST_VIDEOS = [
 const HOSPITAL_PARTNERS = [
   {
     id: "tenet-diagnostics",
+    pageId: "tenet",
     badge: "DIAGNOSTICS & IMAGING",
     name: "Tenet Diagnostics",
     description:
@@ -34,6 +36,7 @@ const HOSPITAL_PARTNERS = [
   },
   {
     id: "kanva-diagnostic",
+    pageId: "kanva",
     badge: "DIAGNOSTIC SERVICES",
     name: "Kanva Diagnostic",
     description:
@@ -43,6 +46,7 @@ const HOSPITAL_PARTNERS = [
   },
   {
     id: "narayana-health",
+    pageId: "narayana",
     badge: "CARDIAC & MULTISPECIALITY",
     name: "Narayana Health",
     description:
@@ -52,6 +56,7 @@ const HOSPITAL_PARTNERS = [
   },
   {
     id: "bangalore-hospitals",
+    pageId: "bangalore-hospitals",
     badge: "BENGALURU HOSPITAL CARE",
     name: "Bangalore Hospitals",
     description:
@@ -575,15 +580,13 @@ function HrdayaSiddhiPage() {
                 <h3>{partner.name}</h3>
                 <p>{partner.description}</p>
 
-                <a
-                  href={partner.url}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to={`/hrdayasiddhi/partners/${partner.pageId}`}
                   className="hospital-partner-link"
                 >
-                  <span>Visit {partner.displayUrl}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+                  <span>View partner details</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
             ))}
           </div>
@@ -787,6 +790,10 @@ function App() {
         <Route
           path="/hrdayasiddhi/awareness"
           element={<AwarenessOrCctaPage mode="awareness" />}
+        />
+        <Route
+          path="/hrdayasiddhi/partners/:partnerId"
+          element={<PartnerDetailPage />}
         />
         <Route
           path="/hrdayasiddhi/ccta"
