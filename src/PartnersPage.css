@@ -375,7 +375,7 @@
 /* Partner photo (MOU exchange etc.) */
 .pp-photo-offer {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 128px;
   width: 100%;
   margin-top: 16px;
@@ -407,10 +407,11 @@
 .pp-offer {
   flex: 0 1 440px;
   min-width: 0;
-  padding: 24px 26px;
+  padding: 20px 24px;
   background: #effaf4;
   border: 2px solid #9ad9b9;
   border-radius: 20px;
+  justify-content: space-between;
 }
 
 .pp-offer-tag {
