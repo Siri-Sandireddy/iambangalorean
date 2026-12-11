@@ -547,6 +547,34 @@ function HrdayaSiddhiPage() {
             </div>
           )}
 
+          {/* CCTA / CAC INFOGRAPHICS */}
+          <div className="test-infographics">
+            <a
+              href="/ccta-infographic.jpeg"
+              target="_blank"
+              rel="noreferrer"
+              className="test-infographic"
+            >
+              <img
+                src="/ccta-infographic.jpeg"
+                alt="Hrdaya Siddhi - What is CCTA Test?"
+                loading="lazy"
+              />
+            </a>
+            <a
+              href="/cac-infographic.jpeg"
+              target="_blank"
+              rel="noreferrer"
+              className="test-infographic"
+            >
+              <img
+                src="/cac-infographic.jpeg"
+                alt="Hrdaya Siddhi - How CAC Test is Done"
+                loading="lazy"
+              />
+            </a>
+          </div>
+
           <div className="doctor-videos-grid">
             {TEST_VIDEOS.map((item) => (
               <DoctorTestVideoCard

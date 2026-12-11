@@ -536,7 +536,7 @@ img {
 }
 
 .partner-logo {
-  height: 58px;
+  height: 92px;
   width: auto;
   object-fit: contain;
 }
@@ -546,7 +546,7 @@ img {
 }
 
 .hrdaya-logo {
-  height: 132px;
+  height: 160px;
   width: auto;
   object-fit: contain;
   border-radius: 10px;
@@ -869,6 +869,41 @@ img {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+.test-infographics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+  margin: 28px 0;
+}
+
+.test-infographic {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #dce5ee;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(38, 54, 75, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.test-infographic:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(38, 54, 75, 0.14);
+}
+
+.test-infographic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .test-infographics {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1263,11 +1298,11 @@ img {
   }
 
   .partner-logo {
-    height: 48px;
+    height: 72px;
   }
 
   .hrdaya-logo {
-    height: 104px;
+    height: 120px;
   }
 
   .header-right-action {
@@ -1371,11 +1406,11 @@ img {
   }
 
   .partner-logo {
-    height: 42px;
+    height: 60px;
   }
 
   .hrdaya-logo {
-    height: 92px;
+    height: 100px;
   }
 
   .header-right-action {
