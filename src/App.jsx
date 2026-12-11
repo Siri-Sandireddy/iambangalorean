@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate } from "react-router-dom";
 import Registration from "./Registration";
 import PartnerDetailPage from "./PartnersPage";
+import FaqPage from "./FaqPage";
 import "./App.css";
 
 const TEST_VIDEOS = [
@@ -575,6 +576,12 @@ function HrdayaSiddhiPage() {
             </a>
           </div>
 
+          <div className="faq-link-row">
+            <Link to="/hrdayasiddhi/faq" className="faq-link-btn">
+              Have questions? Read the Hrdaya Siddhi FAQs →
+            </Link>
+          </div>
+
           <div className="doctor-videos-grid">
             {TEST_VIDEOS.map((item) => (
               <DoctorTestVideoCard
@@ -819,6 +826,7 @@ function App() {
           path="/hrdayasiddhi/awareness"
           element={<AwarenessOrCctaPage mode="awareness" />}
         />
+        <Route path="/hrdayasiddhi/faq" element={<FaqPage />} />
         <Route
           path="/hrdayasiddhi/partners/:partnerId"
           element={<PartnerDetailPage />}

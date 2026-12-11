@@ -1,0 +1,304 @@
+/* HRDAYA SIDDHI – FAQ PAGE (all classes prefixed faq-) */
+
+.faq-main {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  box-sizing: border-box;
+}
+
+.faq-branding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 20px 32px;
+  background: #fff;
+  border: 1px solid #dce5ee;
+  border-radius: 20px;
+}
+
+.faq-branding-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.faq-brand-logo {
+  height: 84px;
+  width: auto;
+  object-fit: contain;
+}
+
+.faq-brand-hrdaya {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.faq-hero {
+  margin-top: 28px;
+  padding: 48px 32px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #dce5ee;
+  border-left: 8px solid #df7900;
+  border-radius: 24px;
+}
+
+.faq-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #fff4e5;
+  color: #c86400;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.faq-hero h1 {
+  margin: 16px 0 10px;
+  color: #26364b;
+  font-size: 48px;
+  line-height: 1.15;
+}
+
+.faq-hero p {
+  margin: 0;
+  color: #3f536b;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.faq-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.faq-filter {
+  padding: 12px 24px;
+  border: 2px solid #dbe4ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #26364b;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.faq-filter:hover {
+  border-color: #079b4b;
+}
+
+.faq-filter.active {
+  background: #079b4b;
+  border-color: #079b4b;
+  color: #fff;
+}
+
+.faq-toggle-all {
+  padding: 10px 4px;
+  border: none;
+  background: none;
+  color: #079b4b;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-group {
+  margin-top: 32px;
+}
+
+.faq-group h2 {
+  margin: 0 0 16px;
+  color: #26364b;
+  font-size: 32px;
+}
+
+.faq-item {
+  margin-bottom: 14px;
+  background: #fff;
+  border: 2px solid #dbe4ee;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.faq-item.open {
+  border-color: #079b4b;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 26px;
+  border: none;
+  background: none;
+  color: #26364b;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: left;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #eef3f8;
+  color: #079b4b;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.faq-item.open .faq-icon {
+  background: #079b4b;
+  color: #fff;
+}
+
+.faq-answer {
+  padding: 0 26px 24px;
+}
+
+.faq-answer p {
+  margin: 0 0 10px;
+  color: #3f536b;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.faq-answer ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.faq-answer li {
+  margin-bottom: 8px;
+  color: #3f536b;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.faq-cta {
+  margin-top: 48px;
+  padding: 40px 32px;
+  text-align: center;
+  background: #effaf4;
+  border: 2px solid #9ad9b9;
+  border-radius: 24px;
+}
+
+.faq-cta h2 {
+  margin: 0 0 8px;
+  color: #26364b;
+  font-size: 32px;
+}
+
+.faq-cta p {
+  margin: 0 0 20px;
+  color: #3f536b;
+  font-size: 19px;
+}
+
+.faq-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.faq-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.faq-btn-primary {
+  background: #079b4b;
+  border: 2px solid #079b4b;
+  color: #fff;
+}
+
+.faq-btn-primary:hover {
+  background: #067f3d;
+}
+
+.faq-btn-outline {
+  background: #fff;
+  border: 2px solid #079b4b;
+  color: #079b4b;
+}
+
+.faq-btn-outline:hover {
+  background: #079b4b;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .faq-main {
+    padding: 16px 14px 50px;
+  }
+  .faq-branding {
+    padding: 14px;
+    justify-content: center;
+  }
+  .faq-brand-logo,
+  .faq-brand-hrdaya {
+    height: 56px;
+  }
+  .faq-hero {
+    padding: 28px 18px;
+  }
+  .faq-hero h1 {
+    font-size: 32px;
+  }
+  .faq-hero p,
+  .faq-cta p {
+    font-size: 17px;
+  }
+  .faq-group h2,
+  .faq-cta h2 {
+    font-size: 26px;
+  }
+  .faq-question {
+    padding: 18px 16px;
+    font-size: 18px;
+  }
+  .faq-answer {
+    padding: 0 16px 18px;
+  }
+  .faq-answer li,
+  .faq-answer p {
+    font-size: 17px;
+  }
+}
