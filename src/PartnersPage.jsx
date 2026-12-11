@@ -19,6 +19,24 @@ const PARTNERS = [
     photo: "/partners/narayana-mou-photo.jpeg",
     photoCaption:
       "MOU exchange with Mr. Varghese P John, Facility Director – KS Narayana Hospital, Banashankari",
+    offer: {
+      title: "Narayana Health Exclusive Offer for ‘Hrdaya Siddhi’",
+      items: [
+        { name: "CAC", detail: "Calcium Score" },
+        { name: "CCTA", detail: "CT Angiography" },
+        {
+          name: "OHMP",
+          detail: "Narayana One Health Member Access Plan",
+        },
+      ],
+      priceLabel: "All the above for",
+      price: "Rs. 8,000/-",
+      priceWords: "(Eight Thousand Only)",
+      priceNote: "For Hrdaya Siddhi reference.",
+      registerText: "Please click here to register",
+      registerLabel: "Register Here →",
+      registerUrl: "/hrdayasiddhi#register",
+    },
     aboutTitle: "About Narayana Health",
     about: [
       "Narayana Health combines cutting-edge technology with genuine compassion to deliver exceptional care at affordable costs. With over two decades of excellence and millions served, we've proven that world-class healthcare can be accessible to all.",
@@ -272,13 +290,50 @@ export default function PartnerDetailPage() {
           ) : (
             <p className="pp-muted">MOU document will be available soon.</p>
           )}
-          {partner.photo && (
-            <figure className="pp-photo">
-              <img src={partner.photo} alt={partner.photoCaption || partner.name} />
-              {partner.photoCaption && (
-                <figcaption>{partner.photoCaption}</figcaption>
+          {(partner.photo || partner.offer) && (
+            <div className="pp-photo-offer">
+              {partner.photo && (
+                <figure className="pp-photo">
+                  <img
+                    src={partner.photo}
+                    alt={partner.photoCaption || partner.name}
+                  />
+                  {partner.photoCaption && (
+                    <figcaption>{partner.photoCaption}</figcaption>
+                  )}
+                </figure>
               )}
-            </figure>
+
+              {partner.offer && (
+                <div className="pp-offer">
+                  <span className="pp-offer-tag">EXCLUSIVE OFFER</span>
+                  <h3>{partner.offer.title}</h3>
+                  <ul className="pp-offer-list">
+                    {partner.offer.items.map((it) => (
+                      <li key={it.name}>
+                        <strong>{it.name}</strong>
+                        <span>{it.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="pp-offer-price">
+                    <span>{partner.offer.priceLabel}</span>
+                    <strong>{partner.offer.price}</strong>
+                    <span>{partner.offer.priceWords}</span>
+                  </div>
+                  <p className="pp-offer-note">{partner.offer.priceNote}</p>
+                  <p className="pp-offer-register-text">
+                    {partner.offer.registerText}
+                  </p>
+                  <Link
+                    to={partner.offer.registerUrl}
+                    className="pp-btn pp-btn-primary"
+                  >
+                    {partner.offer.registerLabel}
+                  </Link>
+                </div>
+              )}
+            </div>
           )}
         </section>
 
