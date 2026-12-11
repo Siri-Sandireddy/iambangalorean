@@ -20,7 +20,7 @@ const PARTNERS = [
     photoCaption:
       "MOU exchange with Mr. Varghese P John, Facility Director – KS Narayana Hospital, Banashankari",
     offer: {
-      title: "Narayana Health Exclusive Offer for ‘Hrdaya Siddhi’",
+      title: "Narayana Health Exclusive Offer at KS Narayana Hospital in Banshankari 3rd Stage",
       items: [
         { name: "CAC", detail: "Calcium Score" },
         { name: "CCTA", detail: "CT Angiography" },
