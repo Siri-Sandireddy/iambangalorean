@@ -289,9 +289,7 @@ export default function PartnerDetailPage() {
             >
               View MOU (PDF) ↗
             </a>
-          ) : (
-            <p className="pp-muted">MOU document will be available soon.</p>
-          )}
+          ) : null}
           {(partner.photo || partner.offer) && (
             <div className="pp-photo-offer">
               {partner.photo && (
