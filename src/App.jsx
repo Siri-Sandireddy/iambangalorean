@@ -113,11 +113,13 @@ function AwarenessOrCctaPage({ mode }) {
   return (
     <div className="hrdaya-page">
       <header className="detail-header">
-        <img
-          src="/iambangalorean.jpeg"
-          alt="Bangalorean.com"
-          className="detail-site-logo"
-        />
+        <Link to="/" className="site-logo-link" aria-label="Go to home page">
+          <img
+            src="/iambangalorean.jpeg"
+            alt="Bangalorean.com"
+            className="detail-site-logo"
+          />
+        </Link>
 
         <button
           type="button"
@@ -317,11 +319,13 @@ function HrdayaSiddhiPage() {
   return (
     <div className="hrdaya-page">
       <header className="detail-header">
-        <img
-          src="/iambangalorean.jpeg"
-          alt="Bangalorean.com"
-          className="detail-site-logo"
-        />
+        <Link to="/" className="site-logo-link" aria-label="Go to home page">
+          <img
+            src="/iambangalorean.jpeg"
+            alt="Bangalorean.com"
+            className="detail-site-logo"
+          />
+        </Link>
 
         <Link className="back-home-btn" to="/">
           ← Back to Home
@@ -352,7 +356,7 @@ function HrdayaSiddhiPage() {
 
             <div className="main-event-logo">
               <img
-                src="/hrdaya-siddhi.jpeg"
+                src="/hrdaya-siddhi.png"
                 alt="Hrdaya Siddhi"
                 className="hrdaya-logo"
               />
@@ -548,33 +552,6 @@ function HrdayaSiddhiPage() {
             </div>
           )}
 
-          {/* CCTA / CAC INFOGRAPHICS */}
-          <div className="test-infographics">
-            <a
-              href="/ccta-infographic.jpeg"
-              target="_blank"
-              rel="noreferrer"
-              className="test-infographic"
-            >
-              <img
-                src="/ccta-infographic.jpeg"
-                alt="Hrdaya Siddhi - What is CCTA Test?"
-                loading="lazy"
-              />
-            </a>
-            <a
-              href="/cac-infographic.jpeg"
-              target="_blank"
-              rel="noreferrer"
-              className="test-infographic"
-            >
-              <img
-                src="/cac-infographic.jpeg"
-                alt="Hrdaya Siddhi - How CAC Test is Done"
-                loading="lazy"
-              />
-            </a>
-          </div>
 
           <div className="faq-link-row">
             <Link to="/hrdayasiddhi/faq" className="faq-link-btn">
@@ -650,9 +627,14 @@ function HomePage() {
   return (
     <div className="app">
       <nav className="navbar">
-        <div className="logo">
+        <Link
+          to="/"
+          className="logo"
+          aria-label="Go to home page"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
           <img src="/iambangalorean.jpeg" alt="I Am Bangalorean" />
-        </div>
+        </Link>
 
         <div className="nav-links">
           <a href="#home">Home</a>
@@ -701,7 +683,7 @@ function HomePage() {
             aria-label="Explore Hrdaya Siddhi"
           >
             <img
-              src="/hrdaya-siddhi.jpeg"
+              src="/hrdaya-siddhi.png"
               alt="Hrdaya Siddhi Logo"
               className="floating-logo"
             />

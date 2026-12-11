@@ -405,9 +405,9 @@
 
 /* Exclusive offer card (beside the photo) */
 .pp-offer {
-  flex: 1;
+  flex: 0 1 440px;
   min-width: 0;
-  padding: 32px;
+  padding: 24px 26px;
   background: #effaf4;
   border: 2px solid #9ad9b9;
   border-radius: 20px;
@@ -425,9 +425,9 @@
 }
 
 .pp-offer h3 {
-  margin: 14px 0 18px;
+  margin: 12px 0 14px;
   color: #26364b;
-  font-size: 30px;
+  font-size: 25px;
   line-height: 1.3;
 }
 
@@ -441,9 +441,9 @@
   display: flex;
   align-items: baseline;
   gap: 14px;
-  padding: 12px 0;
+  padding: 10px 0;
   border-bottom: 1px dashed #9ad9b9;
-  font-size: 20px;
+  font-size: 18px;
   color: #3f536b;
 }
 
@@ -464,7 +464,7 @@
 
 .pp-offer-price strong {
   color: #c86400;
-  font-size: 44px;
+  font-size: 38px;
   line-height: 1.1;
 }
 
@@ -481,9 +481,25 @@
   font-weight: 700;
 }
 
+/* Small Hrdaya Siddhi logo beside the offer card */
+.pp-offer-hrdaya {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+}
+
 @media (max-width: 900px) {
   .pp-photo-offer {
     flex-direction: column;
+  }
+  .pp-offer {
+    flex: none;
+    width: 100%;
+  }
+  .pp-offer-hrdaya {
+    width: 100px;
   }
   .pp-photo {
     flex: none;

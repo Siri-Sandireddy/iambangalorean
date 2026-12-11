@@ -193,11 +193,13 @@ export default function PartnerDetailPage() {
   return (
     <div className="hrdaya-page pp-page">
       <header className="detail-header">
-        <img
-          src="/iambangalorean.jpeg"
-          alt="Bangalorean.com"
-          className="detail-site-logo"
-        />
+        <Link to="/" className="site-logo-link" aria-label="Go to home page">
+          <img
+            src="/iambangalorean.jpeg"
+            alt="Bangalorean.com"
+            className="detail-site-logo"
+          />
+        </Link>
         <Link className="back-home-btn" to="/hrdayasiddhi">
           ← Back to Hrdaya Siddhi
         </Link>
@@ -216,7 +218,7 @@ export default function PartnerDetailPage() {
             />
           </div>
           <img
-            src="/hrdaya-siddhi.jpeg"
+            src="/hrdaya-siddhi.png"
             alt="Hrdaya Siddhi"
             className="pp-brand-hrdaya"
           />
@@ -332,6 +334,14 @@ export default function PartnerDetailPage() {
                     {partner.offer.registerLabel}
                   </Link>
                 </div>
+              )}
+
+              {partner.offer && (
+                <img
+                  src="/hrdaya-siddhi.png"
+                  alt="Hrdaya Siddhi"
+                  className="pp-offer-hrdaya"
+                />
               )}
             </div>
           )}
