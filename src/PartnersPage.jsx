@@ -308,7 +308,14 @@ export default function PartnerDetailPage() {
 
               {partner.offer && (
                 <div className="pp-offer">
-                  <span className="pp-offer-tag">EXCLUSIVE OFFER</span>
+                  <div className="pp-offer-head">
+                    <span className="pp-offer-tag">EXCLUSIVE OFFER</span>
+                    <img
+                      src="/hrdaya-siddhi.png"
+                      alt="Hrdaya Siddhi"
+                      className="pp-offer-hrdaya"
+                    />
+                  </div>
                   <h3>{partner.offer.title}</h3>
                   <ul className="pp-offer-list">
                     {partner.offer.items.map((it) => (
@@ -334,14 +341,6 @@ export default function PartnerDetailPage() {
                     {partner.offer.registerLabel}
                   </Link>
                 </div>
-              )}
-
-              {partner.offer && (
-                <img
-                  src="/hrdaya-siddhi.png"
-                  alt="Hrdaya Siddhi"
-                  className="pp-offer-hrdaya"
-                />
               )}
             </div>
           )}

@@ -481,11 +481,17 @@
   font-weight: 700;
 }
 
-/* Small Hrdaya Siddhi logo beside the offer card */
+/* Tag + small Hrdaya Siddhi logo inside the offer card */
+.pp-offer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .pp-offer-hrdaya {
   flex: 0 0 auto;
-  align-self: center;
-  width: 130px;
+  width: 84px;
   height: auto;
   object-fit: contain;
 }
@@ -499,7 +505,7 @@
     width: 100%;
   }
   .pp-offer-hrdaya {
-    width: 100px;
+    width: 72px;
   }
   .pp-photo {
     flex: none;
