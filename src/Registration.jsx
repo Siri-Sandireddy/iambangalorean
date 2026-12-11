@@ -6,7 +6,7 @@ const HOSPITAL_LOCATIONS = {
   "Kanva Diagnostics": ["Rajajinagar", "Nagarbhavi", "Kormangala"],
 };
 
-const ALLOWED_TESTS = ["CAC", "CCTA"];
+const ALLOWED_TESTS = ["CAC +CCTA"];
 const ALLOWED_REFERRALS = [
   "Social Media",
   "WhatsApp",
@@ -434,8 +434,7 @@ export default function Registration({ onBack }) {
               required
             >
               <option value="">Select test</option>
-              <option value="CAC">CAC</option>
-              <option value="CCTA">CCTA</option>
+              <option value="CAC + CCTA">CAC + CCTA (Both)</option>
             </select>
             {fieldErrors.test && (
               <p style={styles.errorText}>{fieldErrors.test}</p>
