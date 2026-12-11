@@ -376,7 +376,7 @@
 .pp-photo-offer {
   display: flex;
   align-items: flex-start;
-  gap: 64px;
+  gap: 128px;
   width: 100%;
   margin-top: 16px;
 }
