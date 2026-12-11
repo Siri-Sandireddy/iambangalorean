@@ -3,7 +3,7 @@ import React, { useState } from "react";
 const HOSPITAL_LOCATIONS = {
   "Tenet Diagnostics": ["Jayanagar", "Sadashivya"],
   "Narayana Hospital": ["Banashakari"],
-  "Canva Diagnostics": ["Rajajinagar", "Nagarbhavi", "Kormangala"],
+  "Kanva Diagnostics": ["Rajajinagar", "Nagarbhavi", "Kormangala"],
 };
 
 const ALLOWED_TESTS = ["CAC", "CCTA"];
@@ -459,7 +459,7 @@ export default function Registration({ onBack }) {
               <option value="">Select hospital</option>
               <option value="Tenet Diagnostics">Tenet Diagnostics</option>
               <option value="Narayana Hospital">Narayana Hospital</option>
-              <option value="Canva Diagnostics">Canva Diagnostics</option>
+              <option value="Kanva Diagnostics">Kanva Diagnostics</option>
             </select>
             {fieldErrors.hospital && (
               <p style={styles.errorText}>{fieldErrors.hospital}</p>
