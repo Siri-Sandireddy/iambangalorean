@@ -25,26 +25,6 @@ const TEST_VIDEOS = [
 
 const HOSPITAL_PARTNERS = [
   {
-    id: "tenet-diagnostics",
-    pageId: "tenet",
-    badge: "DIAGNOSTICS & IMAGING",
-    name: "Tenet Diagnostics",
-    description:
-      "Pathology and diagnostic imaging partner offering radiology and laboratory services.",
-    url: "https://www.tenetdiagnostics.com/",
-    displayUrl: "tenetdiagnostics.com",
-  },
-  {
-    id: "kanva-diagnostic",
-    pageId: "kanva",
-    badge: "DIAGNOSTIC SERVICES",
-    name: "Kanva Diagnostic",
-    description:
-      "Diagnostic and imaging care provider supporting health check-ups and scans in Bengaluru.",
-    url: "https://kanvadiagnostic.com/",
-    displayUrl: "kanvadiagnostic.com",
-  },
-  {
     id: "narayana-health",
     pageId: "narayana",
     badge: "CARDIAC & MULTISPECIALITY",
@@ -63,6 +43,26 @@ const HOSPITAL_PARTNERS = [
       "Bengaluru hospital partner providing specialist consultations, diagnostics, and patient care.",
     url: "https://bangalorehospitals.in/",
     displayUrl: "bangalorehospitals.in",
+  },
+  {
+    id: "tenet-diagnostics",
+    pageId: "tenet",
+    badge: "DIAGNOSTICS & IMAGING",
+    name: "Tenet Diagnostics",
+    description:
+      "Pathology and diagnostic imaging partner offering radiology and laboratory services.",
+    url: "https://www.tenetdiagnostics.com/",
+    displayUrl: "tenetdiagnostics.com",
+  },
+  {
+    id: "kanva-diagnostic",
+    pageId: "kanva",
+    badge: "DIAGNOSTIC SERVICES",
+    name: "Kanva Diagnostic",
+    description:
+      "Diagnostic and imaging care provider supporting health check-ups and scans in Bengaluru.",
+    url: "https://kanvadiagnostic.com/",
+    displayUrl: "kanvadiagnostic.com",
   },
 ];
 
@@ -338,13 +338,13 @@ function HrdayaSiddhiPage() {
                 className="partner-logo"
               />
               <img
-                src="/district-logo.png"
-                alt="Lions District 317F"
-                className="partner-logo district-logo"
-              />
-              <img
                 src="/leologo.png"
                 alt="LEO Club"
+                className="partner-logo"
+              />
+              <img
+                src="/district-logo-cropped.png"
+                alt="Lions District 317F"
                 className="partner-logo"
               />
             </div>

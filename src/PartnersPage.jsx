@@ -17,7 +17,8 @@ const PARTNERS = [
     logo: "/partners/narayana.jpg",
     mou: null,
     photo: "/partners/narayana-mou-photo.jpeg",
-    photoCaption: "MOU exchange with Narayana Health",
+    photoCaption:
+      "MOU exchange with Mr. Varghese P John, Facility Director – KS Narayana Hospital, Banashankari",
     aboutTitle: "About Narayana Health",
     about: [
       "Narayana Health combines cutting-edge technology with genuine compassion to deliver exceptional care at affordable costs. With over two decades of excellence and millions served, we've proven that world-class healthcare can be accessible to all.",
@@ -45,32 +46,6 @@ const PARTNERS = [
         "634, Outer Ring Rd, 2nd Phase, TMC Layout, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085",
       phone: "",
       mapUrl: "https://maps.app.goo.gl/TFHt1XssmxnCYRny9",
-    },
-    registerUrl: "/hrdayasiddhi#register",
-  },
-  {
-    id: "kanva",
-    badge: "DIAGNOSTIC SERVICES",
-    name: "Kanva Diagnostic Services",
-    logo: "/partners/kanva.png",
-    mou: null,
-    aboutTitle: "About Us",
-    about: [
-      "Kanva Diagnostic Services Private Limited was started on 7th April 1996 on World Health Day at Ramamandir Road, Rajajinagar. This occasion was attended and blessed by Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt. The august presence of my favorite teachers Mr Subbarayappa Sir, Dr K G Das Sir, Justice K Ramachandraiah and Justice Venkataraman made this occasion an indelible event.",
-      "We provided commendable health care facilities with impeccable accuracy and courteous, impressive service, and within two years we got a resounding success. In April 2002, Kanva became a Private Limited Company, and on 31st October 2002 we moved to the current premises, #2/10, 4th N Block, Dr Rajkumar Road, Rajajinagar, Bangalore – 560056, which was blessed by the presence of Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt & Sri Sri Shivakumara Swamiji of Siddaganga Mutt.",
-      "Kanva Diagnostic Services Private Limited today is considered to be one of the best Diagnostic Centres of the city. It is known for affable, affordable, efficient, chivalrous services. Our medical fraternity and the staff are considerate, courteous, gracious and polite. Our centre is known for its hygienic and friendly ambience.",
-      "We are proud to say that, having achieved a good name and reputation and sensing the inadequacy of cancer care facilities, we have extended the establishment to our newly built centre on 21st February 2019 at #744, 11th Block, 2nd Stage, Nagarbhavi, Bangalore – 560072. We have upgraded the technology to 3 Tesla MRI, 128 slice CT, PET scan, Gamma Camera, Chemotherapy units, Lithotripsy, CBCT for Dental Care along with most of the advanced diagnostic services under one roof.",
-      "Dear Colleagues, all these accomplishments were possible and achievable only with your constant help, support and advice.",
-      "We shall strive hard in future too to provide state-of-the-art facilities to the common man.",
-      "It is said, “When God could not come to the earth to serve mankind, He created the Doctors.” This is very true, dear friends. Let us continue our journey of fulfilling our duties to humanity and attain the peak.",
-    ],
-    milestones: [],
-    testLocation: {
-      name: "Kanva Diagnostic Services – Rajajinagar",
-      address:
-        "#2/10, Dr. Rajkumar Road, 4th N Block, Rajajinagar, Bengaluru – 560010",
-      phone: "+91 96202 20465 (Help Desk / WhatsApp) • 080 6909 4001",
-      mapUrl: "https://share.google/YaCYHC6HQl8FI8Uym",
     },
     registerUrl: "/hrdayasiddhi#register",
   },
@@ -118,6 +93,32 @@ const PARTNERS = [
         "No. 6a, 6, 27th Cross, 7th Block, Jayanagar, Bengaluru, Karnataka 560070",
       phone: "+91 80 4936 4444",
       mapUrl: "https://share.google/EDnAo2XrvXAe08XIl",
+    },
+    registerUrl: "/hrdayasiddhi#register",
+  },
+  {
+    id: "kanva",
+    badge: "DIAGNOSTIC SERVICES",
+    name: "Kanva Diagnostic Services",
+    logo: "/partners/kanva.png",
+    mou: null,
+    aboutTitle: "About Us",
+    about: [
+      "Kanva Diagnostic Services Private Limited was started on 7th April 1996 on World Health Day at Ramamandir Road, Rajajinagar. This occasion was attended and blessed by Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt. The august presence of my favorite teachers Mr Subbarayappa Sir, Dr K G Das Sir, Justice K Ramachandraiah and Justice Venkataraman made this occasion an indelible event.",
+      "We provided commendable health care facilities with impeccable accuracy and courteous, impressive service, and within two years we got a resounding success. In April 2002, Kanva became a Private Limited Company, and on 31st October 2002 we moved to the current premises, #2/10, 4th N Block, Dr Rajkumar Road, Rajajinagar, Bangalore – 560056, which was blessed by the presence of Sri Sri Balagangadharanatha Swamiji of Adichunchanagiri Mutt & Sri Sri Shivakumara Swamiji of Siddaganga Mutt.",
+      "Kanva Diagnostic Services Private Limited today is considered to be one of the best Diagnostic Centres of the city. It is known for affable, affordable, efficient, chivalrous services. Our medical fraternity and the staff are considerate, courteous, gracious and polite. Our centre is known for its hygienic and friendly ambience.",
+      "We are proud to say that, having achieved a good name and reputation and sensing the inadequacy of cancer care facilities, we have extended the establishment to our newly built centre on 21st February 2019 at #744, 11th Block, 2nd Stage, Nagarbhavi, Bangalore – 560072. We have upgraded the technology to 3 Tesla MRI, 128 slice CT, PET scan, Gamma Camera, Chemotherapy units, Lithotripsy, CBCT for Dental Care along with most of the advanced diagnostic services under one roof.",
+      "Dear Colleagues, all these accomplishments were possible and achievable only with your constant help, support and advice.",
+      "We shall strive hard in future too to provide state-of-the-art facilities to the common man.",
+      "It is said, “When God could not come to the earth to serve mankind, He created the Doctors.” This is very true, dear friends. Let us continue our journey of fulfilling our duties to humanity and attain the peak.",
+    ],
+    milestones: [],
+    testLocation: {
+      name: "Kanva Diagnostic Services – Rajajinagar",
+      address:
+        "#2/10, Dr. Rajkumar Road, 4th N Block, Rajajinagar, Bengaluru – 560010",
+      phone: "+91 96202 20465 (Help Desk / WhatsApp) • 080 6909 4001",
+      mapUrl: "https://share.google/YaCYHC6HQl8FI8Uym",
     },
     registerUrl: "/hrdayasiddhi#register",
   },
@@ -189,12 +190,12 @@ export default function PartnerDetailPage() {
         <div className="pp-branding">
           <div className="pp-branding-left">
             <img src="/lions-logo.png" alt="Lions Club" className="pp-brand-logo" />
-            <img
-              src="/district-logo.png"
-              alt="Lions District 317F"
-              className="pp-brand-logo pp-brand-district"
-            />
             <img src="/leologo.png" alt="LEO Club" className="pp-brand-logo" />
+            <img
+              src="/district-logo-cropped.png"
+              alt="Lions District 317F"
+              className="pp-brand-logo"
+            />
           </div>
           <img
             src="/hrdaya-siddhi.jpeg"

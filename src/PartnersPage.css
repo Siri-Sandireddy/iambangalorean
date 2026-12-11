@@ -36,10 +36,6 @@
   object-fit: contain;
 }
 
-.pp-brand-district {
-  height: 96px;
-}
-
 .pp-brand-hrdaya {
   height: 100px;
   width: auto;
@@ -345,7 +341,6 @@
     justify-content: center;
   }
   .pp-brand-logo,
-  .pp-brand-district,
   .pp-brand-hrdaya {
     height: 56px;
   }

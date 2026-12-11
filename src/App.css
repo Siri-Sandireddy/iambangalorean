@@ -541,12 +541,6 @@ img {
   object-fit: contain;
 }
 
-.partner-logo.district-logo {
-  height: 64px;
-  transform: scale(1.85);
-  transform-origin: center;
-}
-
 .main-event-logo {
   justify-self: center;
 }
@@ -1272,11 +1266,6 @@ img {
     height: 48px;
   }
 
-  .partner-logo.district-logo {
-    height: 54px;
-    transform: scale(1.75);
-  }
-
   .hrdaya-logo {
     height: 104px;
   }
@@ -1383,11 +1372,6 @@ img {
 
   .partner-logo {
     height: 42px;
-  }
-
-  .partner-logo.district-logo {
-    height: 46px;
-    transform: scale(1.7);
   }
 
   .hrdaya-logo {
