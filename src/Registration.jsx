@@ -97,9 +97,9 @@ export default function Registration({ onBack }) {
       }
       case "email": {
         const trimmed = String(value || "").trim();
-        if (!trimmed) return "Email address is required.";
+        if (!trimmed) return "Email  is required.";
         if (!trimmed.includes("@")) {
-          return "Email address must include '@' (e.g., name@example.com).";
+          return "Email  must include '@' (e.g., name@example.com).";
         }
         if (
           !/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]{2,}$/.test(trimmed)
@@ -400,7 +400,7 @@ export default function Registration({ onBack }) {
 
           <div style={styles.fieldGroup}>
             <label htmlFor="email" style={styles.label}>
-              Email Address <span style={styles.requiredMark}>*</span>
+              Email  <span style={styles.requiredMark}>*</span>
             </label>
             <input
               id="email"
