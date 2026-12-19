@@ -97,6 +97,8 @@ const PARTNERS = [
     name: "Tenet Diagnostics",
     logo: "/partners/tenet.png",
     mou: null,
+    photo: "/partners/tenet-mou-photo.jpeg",
+    photoCaption: "MOU exchange with Tenet Diagnostics",
     aboutTitle: "Tenet Medcorp Private Limited",
     about: [
       "Tenet Medcorp Private Limited is a company incorporated with the objective of establishing high quality diagnostic laboratories across India under the brand name of Tenet Diagnostics.",
