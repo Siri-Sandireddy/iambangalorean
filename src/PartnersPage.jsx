@@ -14,7 +14,7 @@ const PARTNERS = [
     id: "narayana",
     badge: "CARDIAC & MULTISPECIALITY",
     name: "Narayana Health",
-    logo: "/partners/narayana.jpg",
+    logo: "/partners/narayana.png",
     mou: null,
     photo: "/partners/narayana-mou-photo.jpeg",
     photoCaption:
@@ -71,7 +71,7 @@ const PARTNERS = [
     id: "bangalore-hospitals",
     badge: "BENGALURU HOSPITAL CARE",
     name: "Bangalore Hospitals",
-    logo: "/partners/bangalore-hospitals.jpg",
+    logo: "/partners/bangalore-hospitals.png",
     mou: null,
     aboutTitle: "About Bangalore Hospitals",
     about: [
@@ -95,7 +95,7 @@ const PARTNERS = [
     id: "tenet",
     badge: "DIAGNOSTICS & IMAGING",
     name: "Tenet Diagnostics",
-    logo: "/partners/tenet.jpg",
+    logo: "/partners/tenet.png",
     mou: null,
     aboutTitle: "Tenet Medcorp Private Limited",
     about: [

@@ -67,6 +67,87 @@ const HOSPITAL_PARTNERS = [
   },
 ];
 
+const ASSOCIATED_PARTNERS = [
+  {
+    id: "technology",
+    role: "Technology Partner",
+    name: "BSR IT Solutions Pvt Ltd.",
+    logo: "/partners/bsr.png",
+    logoAlt: "BSR IT Solutions Pvt Ltd. logo",
+  },
+  {
+    id: "social",
+    role: "Social Media Promotions",
+    name: "iambangalorean.com",
+    logo: "/iambangalorean.jpeg",
+    logoAlt: "iambangalorean.com",
+    url: "https://iambangalorean.com",
+  },
+  {
+    id: "trust",
+    role: "Trust",
+    name: "Janaspoorthi Brigade Seva Trust",
+    logo: "/jbst-logo.png",
+    logoAlt: "Janaspoorthi Brigade Seva Trust (JBST) logo",
+  },
+  {
+    id: "hospital",
+    role: "Hospital",
+    name: "KS Narayana Hospital",
+    detail: "Banashankari 3rd Stage",
+    logo: "/partners/narayana.png",
+    logoAlt: "Narayana Health logo",
+  },
+];
+
+const STORY_VIDEOS = [
+  { id: "YoriYlAnmck", title: "Story 1" },
+  { id: "rh_VJrX7nMQ", title: "Story 2" },
+  { id: "5TbN7bT4j8s", title: "Story 3" },
+  { id: "qlVLFCg461E", title: "Story 4" },
+  { id: "_FPBjAgA2xQ", title: "Story 5" },
+  { id: "rhNSWwb5AHg", title: "Story 6" },
+  { id: "tHeaUvGrKWk", title: "Story 7" },
+];
+
+function StoryVideoCard({ id, title }) {
+  const [playing, setPlaying] = useState(false);
+  const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+
+  return (
+    <article className="story-card story-video-card">
+      <div className="story-video-frame">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            className="story-video-thumb"
+            onClick={() => setPlaying(true)}
+            aria-label={`Play video: ${title}`}
+            style={{
+              backgroundImage: `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`,
+            }}
+          >
+            <span className="story-video-play" aria-hidden="true">▶</span>
+          </button>
+        )}
+      </div>
+
+      <span className="story-tag">VIDEO STORY</span>
+      <h3>{title}</h3>
+      <a href={watchUrl} target="_blank" rel="noreferrer" className="story-video-link">
+        Watch on YouTube ↗
+      </a>
+    </article>
+  );
+}
+
 function DoctorTestVideoCard({ title, doctorNote, embedUrl, watchUrl }) {
   const [magnified, setMagnified] = useState(false);
 
@@ -608,6 +689,50 @@ function HrdayaSiddhiPage() {
         <section id="register" className="initiative-register-section">
           <Registration />
         </section>
+        {/* 6th ORDER: PARTNERS ASSOCIATED WITH HRDAYA SIDDHI */}
+        <section className="associated-partners-section" aria-labelledby="associated-partners-title">
+          <h2 id="associated-partners-title">
+            Partners Associated with &lsquo;Hrdaya Siddhi&rsquo;
+          </h2>
+
+          <div className="associated-partners-grid">
+            {ASSOCIATED_PARTNERS.map((partner) => (
+              <article
+                className={`associated-partner-card associated-partner-${partner.id}`}
+                key={partner.id}
+              >
+                <div className="associated-partner-logo-wrap">
+                  {partner.logo ? (
+                    <img
+                      src={partner.logo}
+                      alt={partner.logoAlt}
+                      className="associated-partner-logo"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div className="associated-partner-initials" aria-hidden="true">
+                      {partner.initials}
+                    </div>
+                  )}
+                </div>
+
+                <p className="associated-partner-role">{partner.role}</p>
+                <h3>
+                  {partner.url ? (
+                    <a href={partner.url} target="_blank" rel="noreferrer">
+                      {partner.name}
+                    </a>
+                  ) : (
+                    partner.name
+                  )}
+                </h3>
+                {partner.detail && (
+                  <p className="associated-partner-detail">{partner.detail}</p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
@@ -729,42 +854,9 @@ function HomePage() {
         </div>
 
         <div className="story-grid">
-          <div className="story-card">
-            <div className="story-image">❤️</div>
-
-            <span className="story-tag">HEALTH</span>
-
-            <h3>Heart Health Awareness</h3>
-
-            <p>
-              Spreading awareness about heart health and preventive screening.
-            </p>
-          </div>
-
-          <div className="story-card">
-            <div className="story-image story-image-two">🌱</div>
-
-            <span className="story-tag">COMMUNITY</span>
-
-            <h3>Building a Healthier Community</h3>
-
-            <p>
-              Encouraging people to take small steps towards a healthier
-              lifestyle.
-            </p>
-          </div>
-
-          <div className="story-card">
-            <div className="story-image story-image-three">🏙️</div>
-
-            <span className="story-tag">BENGALURU</span>
-
-            <h3>Proud To Be Bangalorean</h3>
-
-            <p>
-              Celebrating the spirit, culture and people of our beautiful city.
-            </p>
-          </div>
+          {STORY_VIDEOS.map((video) => (
+            <StoryVideoCard key={video.id} id={video.id} title={video.title} />
+          ))}
         </div>
       </section>
 

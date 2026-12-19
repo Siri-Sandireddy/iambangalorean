@@ -1,24 +1,23 @@
 from http.server import BaseHTTPRequestHandler
+import html
 import json
 import os
+import re
 import urllib.request
 
 import psycopg2
 
 
-ALLOWED_TESTS = {"CAC", "CCTA"}
-ALLOWED_HOSPITALS_BY_TEST = {
-    "CAC": {
-        "Tenet Diagnostics": {"Jayanagar", "Sadashivya"},
-        "Narayana Hospital": {"Banashakari"},
-        "Canva Diagnostics": {"Rajajinagar", "Nagarbhavi", "Kormangala"},
-    },
-    "CCTA": {
-        "Tenet Diagnostics": {"Jayanagar", "Sadashivya"},
-        "Narayana Hospital": {"Banashakari"},
-        "Canva Diagnostics": {"Rajajinagar", "Nagarbhavi", "Kormangala"},
-    },
+ALLOWED_TESTS = {"CAC", "CCTA", "CAC +CCTA"}
+_HOSPITALS = {
+    "Tenet Diagnostics": {"Jayanagar", "Sadashivya"},
+    "Narayana Hospital": {"Banashakari"},
+    "Bangalore Hospitals": {"Jayanagar / Basavanagudi", "Kengeri"},
+    "Kanva Diagnostics": {"Rajajinagar", "Nagarbhavi", "Kormangala"},
+    # old spelling kept so earlier form versions still work
+    "Canva Diagnostics": {"Rajajinagar", "Nagarbhavi", "Kormangala"},
 }
+ALLOWED_HOSPITALS_BY_TEST = {test: _HOSPITALS for test in ALLOWED_TESTS}
 
 
 def _post_resend(api_key: str, payload: dict) -> None:
@@ -54,7 +53,8 @@ def send_registration_emails(data: dict) -> None:
     test_type = str(data.get("test", "")).strip()
     hospital = str(data.get("hospital", "")).strip()
     location = str(data.get("location", "")).strip()
-    referral = str(data.get("referral", "")).strip()
+    address = html.escape(str(data.get("address", "")).strip())
+    referral = str(data.get("referral", "") or data.get("referred_by", "")).strip()
     other_referral = str(
         data.get("otherReferral", "") or data.get("other_referral", "")
     ).strip()
@@ -96,6 +96,7 @@ def send_registration_emails(data: dict) -> None:
       <tr><th align="left">Age</th><td>{age}</td></tr>
       <tr><th align="left">Phone</th><td>{phone}</td></tr>
       <tr><th align="left">Email</th><td>{user_email}</td></tr>
+      <tr><th align="left">Address</th><td>{address}</td></tr>
       <tr><th align="left">Selected Test</th><td>{test_type}</td></tr>
       <tr><th align="left">Hospital</th><td>{hospital}</td></tr>
       <tr><th align="left">Location</th><td>{location}</td></tr>
@@ -128,10 +129,14 @@ def save_registration_to_neon(data: dict) -> None:
     test_type = str(data.get("test", "")).strip()
     hospital = str(data.get("hospital", "")).strip()
     location = str(data.get("location", "")).strip()
-    referral = str(data.get("referral", "")).strip()
+    address = re.sub(r"\s+", " ", str(data.get("address", ""))).strip()
+    referral = str(data.get("referral", "") or data.get("referred_by", "")).strip()
     other_referral = str(
         data.get("otherReferral", "") or data.get("other_referral", "")
     ).strip()
+
+    if not (10 <= len(address) <= 250) or not re.search(r"[A-Za-z]{3,}", address):
+        raise ValueError("Please enter a valid address (10-250 characters).")
 
     if not name or not phone or not email or test_type not in ALLOWED_TESTS:
         raise ValueError("Please complete all required registration fields.")
@@ -153,17 +158,22 @@ def save_registration_to_neon(data: dict) -> None:
         with conn:
             with conn.cursor() as cur:
                 cur.execute(
+                    "ALTER TABLE registrations ADD COLUMN IF NOT EXISTS address TEXT"
+                )
+                cur.execute(
                     """
                     INSERT INTO registrations (
-                        name, age, phone, email, test, hospital, location, referred_by
+                        name, age, phone, email, address, test, hospital, location,
+                        referred_by
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         name,
                         age,
                         phone,
                         email,
+                        address,
                         test_type,
                         hospital,
                         location,

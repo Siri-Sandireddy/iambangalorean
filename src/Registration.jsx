@@ -3,6 +3,7 @@ import React, { useState } from "react";
 const HOSPITAL_LOCATIONS = {
   "Tenet Diagnostics": ["Jayanagar", "Sadashivya"],
   "Narayana Hospital": ["Banashakari"],
+  "Bangalore Hospitals": ["Jayanagar / Basavanagudi", "Kengeri"],
   "Kanva Diagnostics": ["Rajajinagar", "Nagarbhavi", "Kormangala"],
 };
 
@@ -51,6 +52,7 @@ const INITIAL_FORM = {
   age: "",
   phone: "",
   email: "",
+  address: "",
   test: "",
   hospital: "",
   location: "",
@@ -105,6 +107,26 @@ export default function Registration({ onBack }) {
           !/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]{2,}$/.test(trimmed)
         ) {
           return "Please enter a valid email with '@' and a domain (e.g., name@example.com).";
+        }
+        return "";
+      }
+      case "address": {
+        const trimmed = String(value || "").replace(/\s+/g, " ").trim();
+        if (!trimmed) return "Address is required.";
+        if (trimmed.length < 10) {
+          return "Please enter your full address (at least 10 characters).";
+        }
+        if (trimmed.length > 250) {
+          return "Address must be 250 characters or fewer.";
+        }
+        if (!/[A-Za-z]{3,}/.test(trimmed)) {
+          return "Address must include your house / street / area name in letters.";
+        }
+        if (!/^[A-Za-z0-9\s,./#()'&:\-]+$/.test(trimmed)) {
+          return "Address can only contain letters, numbers, spaces and , . / # ( ) ' & : -";
+        }
+        if (/^(.)\1+$/.test(trimmed.replace(/\s/g, ""))) {
+          return "Please enter a valid address.";
         }
         return "";
       }
@@ -243,6 +265,7 @@ export default function Registration({ onBack }) {
       age: Number(formData.age.trim()),
       phone: cleanPhone,
       email: formData.email.trim(),
+      address: formData.address.replace(/\s+/g, " ").trim(),
       test: formData.test,
       hospital: formData.hospital,
       location: formData.location,
@@ -420,6 +443,32 @@ export default function Registration({ onBack }) {
           </div>
 
           <div style={styles.fieldGroup}>
+            <label htmlFor="address" style={styles.label}>
+              Address <span style={styles.requiredMark}>*</span>
+            </label>
+            <textarea
+              id="address"
+              name="address"
+              rows={3}
+              maxLength={250}
+              autoComplete="street-address"
+              placeholder="House / flat no., street, area, city, PIN code"
+              value={formData.address}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(fieldErrors.address)}
+              style={{ ...getInputStyle("address"), resize: "vertical", minHeight: 84 }}
+              required
+            />
+            <p style={{ margin: "4px 0 0", fontSize: 12, color: "#65758a" }}>
+              {formData.address.length}/250 characters
+            </p>
+            {fieldErrors.address && (
+              <p style={styles.errorText}>{fieldErrors.address}</p>
+            )}
+          </div>
+
+          <div style={styles.fieldGroup}>
             <label htmlFor="test" style={styles.label}>
               Test <span style={styles.requiredMark}>*</span>
             </label>
@@ -458,6 +507,7 @@ export default function Registration({ onBack }) {
               <option value="">Select hospital</option>
               <option value="Tenet Diagnostics">Tenet Diagnostics</option>
               <option value="Narayana Hospital">Narayana Hospital</option>
+              <option value="Bangalore Hospitals">Bangalore Hospitals</option>
               <option value="Kanva Diagnostics">Kanva Diagnostics</option>
             </select>
             {fieldErrors.hospital && (
