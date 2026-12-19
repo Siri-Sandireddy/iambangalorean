@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 const HOSPITAL_LOCATIONS = {
-  "Tenet Diagnostics": ["Jayanagar", "Sadashivya"],
+  "Tenet Diagnostics": ["Jayanagar", "Sadashiva"],
   "Narayana Hospital": ["Banashakari"],
   "Bangalore Hospitals": ["Jayanagar / Basavanagudi", "Kengeri"],
   "Kanva Diagnostics": ["Rajajinagar", "Nagarbhavi", "Kormangala"],
