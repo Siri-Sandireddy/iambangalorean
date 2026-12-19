@@ -18,7 +18,7 @@ const PARTNERS = [
     id: "narayana",
     badge: "CARDIAC & MULTISPECIALITY",
     name: "Narayana Health",
-    logo: "/partners/narayana.png",
+    logo: "/partners/narayana.jpg",
     mou: null,
     photo: "/partners/narayana-mou-photo.jpeg",
     photoCaption:
@@ -71,13 +71,18 @@ const PARTNERS = [
         mapUrl: "https://maps.app.goo.gl/TFHt1XssmxnCYRny9",
       },
     ],
+    contact: {
+      title: "For Further Contact",
+      note: "Call this number for any further details or help with your booking.",
+      phone: "+91 91879 12618",
+    },
     registerUrl: "/hrdayasiddhi#register",
   },
   {
     id: "bangalore-hospitals",
     badge: "BENGALURU HOSPITAL CARE",
     name: "Bangalore Hospitals",
-    logo: "/partners/bangalore-hospitals.png",
+    logo: "/partners/bangalore-hospitals.jpg",
     mou: null,
     aboutTitle: "About Bangalore Hospitals",
     about: [
@@ -113,22 +118,7 @@ const PARTNERS = [
     id: "tenet",
     badge: "DIAGNOSTICS & IMAGING",
     name: "Tenet Diagnostics",
-    logo: "/partners/tenet.png",
-    offer: {
-      title: "Tenet Diagnostics — Special Offer for Hrdaya Siddhi Members",
-      items: [
-        { name: "CCTA", detail: "CT Coronary Angio" },
-        { name: "CAC", detail: "CT Calcium Score" },
-      ],
-      priceLabel: "Exclusive Price",
-      price: "Rs. 8,500/-",
-      priceWords: "(all inclusive) per person",
-      priceNote:
-        "Payment, Service and Responsibility will be with ‘Tenet Diagnostics Pvt Ltd’",
-      registerText: "Please click here to register",
-      registerLabel: "Register Here →",
-      registerUrl: "/hrdayasiddhi#register",
-    },
+    logo: "/partners/tenet.jpg",
     mou: null,
     photo: "/partners/tenet-mou-photo.jpeg",
     photoCaption: "MOU exchange with Tenet Diagnostics",
@@ -429,6 +419,18 @@ export default function PartnerDetailPage() {
                 </a>
               </div>
             ))}
+            {partner.contact && (
+              <div className="pp-branch-box pp-contact-box">
+                <h3>{partner.contact.title}</h3>
+                <p className="pp-branch-address">{partner.contact.note}</p>
+                <a
+                  href={`tel:${partner.contact.phone.replace(/\s+/g, "")}`}
+                  className="pp-btn pp-btn-primary"
+                >
+                  📞 {partner.contact.phone}
+                </a>
+              </div>
+            )}
           </div>
         </section>
 

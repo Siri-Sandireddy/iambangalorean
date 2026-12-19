@@ -570,3 +570,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+.pp-contact-box {
+  background: #effaf4;
+  border-color: #9ad9b9;
+}
