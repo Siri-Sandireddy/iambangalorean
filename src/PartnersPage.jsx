@@ -72,8 +72,10 @@ const PARTNERS = [
       },
     ],
     contact: {
-      title: "For Further Contact",
-      note: "Call this number for any further details or help with your booking.",
+      title: "Contact for Booking Appointment",
+      name: "Deeksha",
+      org: "KS Narayana Health, Banashankari",
+      note: "Call this number to book your appointment.",
       phone: "+91 91879 12618",
     },
     registerUrl: "/hrdayasiddhi#register",
@@ -422,6 +424,10 @@ export default function PartnerDetailPage() {
             {partner.contact && (
               <div className="pp-branch-box pp-contact-box">
                 <h3>{partner.contact.title}</h3>
+                <p className="pp-contact-name">
+                  {partner.contact.name}
+                  <span>{partner.contact.org}</span>
+                </p>
                 <p className="pp-branch-address">{partner.contact.note}</p>
                 <a
                   href={`tel:${partner.contact.phone.replace(/\s+/g, "")}`}

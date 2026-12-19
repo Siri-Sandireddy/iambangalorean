@@ -575,3 +575,17 @@
   background: #effaf4;
   border-color: #9ad9b9;
 }
+
+.pp-contact-name {
+  font-weight: 800;
+  font-size: 22px !important;
+  color: #26364b !important;
+  line-height: 1.4 !important;
+}
+
+.pp-contact-name span {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+  color: #079b4b;
+}
