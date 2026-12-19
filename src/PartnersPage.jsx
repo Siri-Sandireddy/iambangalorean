@@ -124,6 +124,21 @@ const PARTNERS = [
     mou: null,
     photo: "/partners/tenet-mou-photo.jpeg",
     photoCaption: "MOU exchange with Tenet Diagnostics",
+    offer: {
+      title: "Tenet Diagnostics — Special Offer for Hrdaya Siddhi Members",
+      items: [
+        { name: "CCTA", detail: "CT Coronary Angio" },
+        { name: "CAC", detail: "CT Calcium Score" },
+      ],
+      priceLabel: "Exclusive Price",
+      price: "Rs. 8,500/-",
+      priceWords: "(all inclusive) per person",
+      priceNote:
+        "Payment, Service and Responsibility will be with ‘Tenet Diagnostics Pvt Ltd’",
+      registerText: "Please click here to register",
+      registerLabel: "Register Here →",
+      registerUrl: "/hrdayasiddhi#register",
+    },
     aboutTitle: "Tenet Medcorp Private Limited",
     about: [
       "Tenet Medcorp Private Limited is a company incorporated with the objective of establishing high quality diagnostic laboratories across India under the brand name of Tenet Diagnostics.",
