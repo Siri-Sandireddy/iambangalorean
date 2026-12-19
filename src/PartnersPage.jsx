@@ -9,6 +9,10 @@ import "./PartnersPage.css";
    While logo / mou are null, a placeholder is shown automatically.
 ========================================================= */
 
+// Builds a Google Maps search link from an address (used where we have no saved share link)
+const mapLink = (q) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
 const PARTNERS = [
   {
     id: "narayana",
@@ -58,13 +62,15 @@ const PARTNERS = [
         text: "Narayana Health gets International JCI Enterprise Accreditation, becoming the first hospital group in the country to achieve this milestone.",
       },
     ],
-    testLocation: {
-      name: "Narayana Hospital – Banashankari",
-      address:
-        "634, Outer Ring Rd, 2nd Phase, TMC Layout, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085",
-      phone: "",
-      mapUrl: "https://maps.app.goo.gl/TFHt1XssmxnCYRny9",
-    },
+    branches: [
+      {
+        name: "Banashankari",
+        address:
+          "634, Outer Ring Rd, 2nd Phase, TMC Layout, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085",
+        phone: "",
+        mapUrl: "https://maps.app.goo.gl/TFHt1XssmxnCYRny9",
+      },
+    ],
     registerUrl: "/hrdayasiddhi#register",
   },
   {
@@ -81,14 +87,26 @@ const PARTNERS = [
       "Our Vision: To be a trusted leader in healthcare, transforming neighborhood hospitals into centers of excellence, innovation, and compassion. We envision a future where every patient in India has access to the most advanced medical technology and world-class care without the need to seek treatment abroad. Through integrity, expertise, and patient-first values, we aim to set new standards in healthcare, making quality treatment accessible, ethical, and life-changing.",
     ],
     milestones: [],
-    testLocation: {
-      name: "Bangalore Hospitals – Basavanagudi",
-      address:
-        "202, Rashtriya Vidyalaya Rd, 2nd Block, Basavanagudi, Bengaluru, Karnataka",
-      phone:
-        "+91 83173 10513 (Appointments) • +91 70192 29842 / 080 4118 7600 (Emergency 24/7)",
-      mapUrl: "https://maps.app.goo.gl/xuyvGSkiynz53AYz9",
-    },
+    branches: [
+      {
+        name: "Basavanagudi",
+        address:
+          "202, Rashtriya Vidyalaya Rd, 2nd Block, Basavanagudi, Bengaluru, Karnataka 560004",
+        phone:
+          "+91 83173 10513 (Appointments) • +91 70192 29842 / 080 4118 7600 (Emergency 24/7)",
+        mapUrl: "https://maps.app.goo.gl/xuyvGSkiynz53AYz9",
+      },
+      {
+        name: "Kengeri",
+        address:
+          "1st Block, 3P/2, 60 Feet Rd, Behind Shirke Apartment, Jnanabharathi Layout, Valgerahalli, Kengeri Satellite Town, Bengaluru, Karnataka 560059",
+        phone:
+          "+91 90908 04680 (Appointments) • +91 96921 08108 / 080 4118 7600 (Emergency 24/7)",
+        mapUrl: mapLink(
+          "Bangalore Hospitals, 1st Block, 3P/2, 60 Feet Rd, Jnanabharathi Layout, Valgerahalli, Kengeri Satellite Town, Bengaluru 560059"
+        ),
+      },
+    ],
     registerUrl: "/hrdayasiddhi#register",
   },
   {
@@ -122,13 +140,24 @@ const PARTNERS = [
       "Tenet’s values, which guide Tenet Diagnostics’ mission every day, are an expression of the vision and intent of our founders.",
     ],
     milestones: [],
-    testLocation: {
-      name: "Tenet Diagnostics Centre – Jayanagar",
-      address:
-        "No. 6a, 6, 27th Cross, 7th Block, Jayanagar, Bengaluru, Karnataka 560070",
-      phone: "+91 80 4936 4444",
-      mapUrl: "https://share.google/EDnAo2XrvXAe08XIl",
-    },
+    branches: [
+      {
+        name: "Jayanagar",
+        address:
+          "No. 6a, 6, 27th Cross, 7th Block, Jayanagar, Bengaluru, Karnataka 560070",
+        phone: "+91 80 4936 4444",
+        mapUrl: "https://share.google/EDnAo2XrvXAe08XIl",
+      },
+      {
+        name: "Sadashivanagar",
+        address:
+          "No. 40/43, 8th Main Road, 5th Cross, Sadashivanagar, Bengaluru, Karnataka 560080",
+        phone: "",
+        mapUrl: mapLink(
+          "Tenet Diagnostics, No. 40/43, 8th Main Road, 5th Cross, Sadashivanagar, Bengaluru 560080"
+        ),
+      },
+    ],
     registerUrl: "/hrdayasiddhi#register",
   },
   {
@@ -148,13 +177,33 @@ const PARTNERS = [
       "It is said, “When God could not come to the earth to serve mankind, He created the Doctors.” This is very true, dear friends. Let us continue our journey of fulfilling our duties to humanity and attain the peak.",
     ],
     milestones: [],
-    testLocation: {
-      name: "Kanva Diagnostic Services – Rajajinagar",
-      address:
-        "#2/10, Dr. Rajkumar Road, 4th N Block, Rajajinagar, Bengaluru – 560010",
-      phone: "+91 96202 20465 (Help Desk / WhatsApp) • 080 6909 4001",
-      mapUrl: "https://share.google/YaCYHC6HQl8FI8Uym",
-    },
+    branches: [
+      {
+        name: "Rajajinagar",
+        address:
+          "#2/10, Dr. Rajkumar Road, 4th N Block, Rajajinagar, Bengaluru – 560010",
+        phone: "+91 96202 20465 (Help Desk / WhatsApp) • 080 6909 4001",
+        mapUrl: "https://share.google/YaCYHC6HQl8FI8Uym",
+      },
+      {
+        name: "Nagarbhavi",
+        address:
+          "#744, 11th Block, 2nd Stage, Nagarbhavi, Bengaluru – 560072",
+        phone: "+91 93530 26989 (Help Desk) • 080 6923 2222",
+        mapUrl: mapLink(
+          "Kanva Diagnostic Services, #744, 11th Block, 2nd Stage, Nagarbhavi, Bengaluru 560072"
+        ),
+      },
+      {
+        name: "Koramangala",
+        address:
+          "#15, RK Shroff Towers, AVS Compound, 80 Ft Road, 4th Block, Koramangala, Bengaluru – 560034",
+        phone: "+91 90350 71444 (Home Sample) • 080 6942 4444",
+        mapUrl: mapLink(
+          "Kanva Diagnostic Services, RK Shroff Towers, AVS Compound, 80 Ft Road, 4th Block, Koramangala, Bengaluru 560034"
+        ),
+      },
+    ],
     registerUrl: "/hrdayasiddhi#register",
   },
 ];
@@ -204,7 +253,6 @@ export default function PartnerDetailPage() {
 
   if (!partner) return <Navigate to="/hrdayasiddhi" replace />;
 
-  const loc = partner.testLocation;
   const others = PARTNERS.filter((p) => p.id !== partner.id);
 
   return (
@@ -361,22 +409,27 @@ export default function PartnerDetailPage() {
           )}
         </section>
 
-        {/* 6. Address for tests */}
+        {/* 6. Address for tests: hospital name, then one box per branch */}
         <section className="pp-card">
           <h2>Address for the Test</h2>
-          <p className="pp-loc-name">{loc.name}</p>
-          {loc.address && <p>{loc.address}</p>}
-          {loc.phone && <p className="pp-muted">📞 {loc.phone}</p>}
-          {loc.mapUrl && (
-            <a
-              href={loc.mapUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="pp-btn pp-btn-outline"
-            >
-              Open in Google Maps ↗
-            </a>
-          )}
+          <p className="pp-loc-hospital">{partner.name}</p>
+          <div className="pp-branch-grid">
+            {partner.branches.map((b) => (
+              <div className="pp-branch-box" key={b.name}>
+                <h3>{b.name}</h3>
+                <p className="pp-branch-address">{b.address}</p>
+                {b.phone && <p className="pp-muted">📞 {b.phone}</p>}
+                <a
+                  href={b.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pp-btn pp-btn-outline"
+                >
+                  Open in Google Maps ↗
+                </a>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* 7. Register */}

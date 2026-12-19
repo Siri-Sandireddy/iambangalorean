@@ -527,3 +527,46 @@
     font-size: 36px;
   }
 }
+
+
+/* Address for the test: one box per branch */
+.pp-loc-hospital {
+  font-weight: 800;
+  font-size: 26px !important;
+  color: #079b4b !important;
+}
+
+.pp-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.pp-branch-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+  background: #f7fafc;
+  border: 2px solid #dbe4ee;
+  border-radius: 18px;
+}
+
+.pp-branch-box h3 {
+  margin: 0;
+  color: #26364b;
+  font-size: 24px;
+}
+
+.pp-branch-box .pp-branch-address {
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .pp-branch-grid {
+    grid-template-columns: 1fr;
+  }
+}
