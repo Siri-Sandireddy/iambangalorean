@@ -103,16 +103,6 @@ const PARTNERS = [
           "+91 83173 10513 (Appointments) • +91 70192 29842 / 080 4118 7600 (Emergency 24/7)",
         mapUrl: "https://maps.app.goo.gl/xuyvGSkiynz53AYz9",
       },
-      {
-        name: "Kengeri",
-        address:
-          "1st Block, 3P/2, 60 Feet Rd, Behind Shirke Apartment, Jnanabharathi Layout, Valgerahalli, Kengeri Satellite Town, Bengaluru, Karnataka 560059",
-        phone:
-          "+91 90908 04680 (Appointments) • +91 96921 08108 / 080 4118 7600 (Emergency 24/7)",
-        mapUrl: mapLink(
-          "Bangalore Hospitals, 1st Block, 3P/2, 60 Feet Rd, Jnanabharathi Layout, Valgerahalli, Kengeri Satellite Town, Bengaluru 560059"
-        ),
-      },
     ],
     registerUrl: "/hrdayasiddhi#register",
   },
@@ -156,13 +146,12 @@ const PARTNERS = [
         mapUrl: "https://share.google/EDnAo2XrvXAe08XIl",
       },
       {
-        name: "Sadashivanagar",
+        name: "Indiranagar",
         address:
-          "No. 40/43, 8th Main Road, 5th Cross, Sadashivanagar, Bengaluru, Karnataka 560080",
-        phone: "",
-        mapUrl: mapLink(
-          "Tenet Diagnostics, No. 40/43, 8th Main Road, 5th Cross, Sadashivanagar, Bengaluru 560080"
-        ),
+          "# 643, 11th Main Rd, 7th Cross, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560008",
+        phone: "+91 78997 00636",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=%23643%2C%2011th%20Main%20Rd%2C%207th%20Cross%2C%20HAL%202nd%20Stage%2C%20Indiranagar%2C%20Bengaluru%2C%20Karnataka%20560008",
       },
     ],
     registerUrl: "/hrdayasiddhi#register",
@@ -420,7 +409,13 @@ export default function PartnerDetailPage() {
         <section className="pp-card">
           <h2>Address for the Test</h2>
           <p className="pp-loc-hospital">{partner.name}</p>
-          <div className="pp-branch-grid">
+          <div
+            className={
+              partner.id === "bangalore-hospitals"
+                ? "pp-branch-grid pp-single-location-grid"
+                : "pp-branch-grid"
+            }
+          >
             {partner.branches.map((b) => (
               <div className="pp-branch-box" key={b.name}>
                 <h3>{b.name}</h3>

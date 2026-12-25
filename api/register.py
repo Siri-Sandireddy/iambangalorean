@@ -10,7 +10,7 @@ import psycopg2
 
 ALLOWED_TESTS = {"CAC", "CCTA", "CAC +CCTA"}
 _HOSPITALS = {
-    "Tenet Diagnostics": {"Jayanagar", "Sadashivya"},
+    "Tenet Diagnostics": {"Jayanagar", "Indiranagar"},
     "Narayana Hospital": {"Banashakari"},
     "Bangalore Hospitals": {"Jayanagar / Basavanagudi", "Kengeri"},
     "Kanva Diagnostics": {"Rajajinagar", "Nagarbhavi", "Kormangala"},

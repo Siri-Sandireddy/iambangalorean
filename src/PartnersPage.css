@@ -224,9 +224,34 @@
 }
 
 .pp-loc-name {
+  margin: 0;
   font-weight: 800;
   font-size: 24px !important;
+  line-height: 1.7;
   color: #26364b !important;
+}
+
+.pp-tenet-location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.pp-branch-grid.pp-single-location-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pp-tenet-location-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  background: #f8fbfd;
+  border: 2px solid #dbe4ee;
+  border-radius: 20px;
 }
 
 .pp-muted {
@@ -335,6 +360,9 @@
 @media (max-width: 600px) {
   .pp-main {
     padding: 16px 14px 50px;
+  }
+  .pp-tenet-location-grid {
+    grid-template-columns: 1fr;
   }
   .pp-branding {
     padding: 14px;
